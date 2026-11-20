@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.secret_key
+*.pem
+*.key
+*.db
+*.sqlite
+*.sqlite3
+instance/*
+!instance/.gitkeep
+uploads/*
+!uploads/.gitkeep
+backups/*
+!backups/.gitkeep
+*.log
+*.tmp
+.DS_Store
+/earch python-argon2
