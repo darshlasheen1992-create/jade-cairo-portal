@@ -1,0 +1,3 @@
+# Future production server with PostgreSQL
+-r requirements-common.txt
+psycopg[binary]>=3.2,<4
