@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.exc import IntegrityError
 
 from app.database import Base
 from app.models import AdminSecuritySettings, User
@@ -135,6 +136,27 @@ class TOTPStoreTests(unittest.TestCase):
                 accept_totp_step(session, self.account_id, 100)
             )
             session.rollback()
+
+    def test_enabled_totp_requires_encrypted_secret(self):
+        with self.Session() as session:
+            settings = session.get(
+                AdminSecuritySettings,
+                self.account_id,
+            )
+            settings.totp_secret_encrypted = None
+
+            with self.assertRaises(IntegrityError):
+                session.commit()
+
+            session.rollback()
+
+        with self.Session() as session:
+            settings = session.get(
+                AdminSecuritySettings,
+                self.account_id,
+            )
+            self.assertIsNotNone(settings.totp_secret_encrypted)
+            self.assertIsNotNone(settings.totp_enabled_at)
 
     def test_missing_settings_are_rejected(self):
         with self.Session() as session:
