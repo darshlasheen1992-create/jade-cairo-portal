@@ -3,6 +3,8 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from app.security.totp_crypto import (
     FORMAT_PREFIX,
@@ -110,6 +112,36 @@ class TOTPEncryptionTests(unittest.TestCase):
 
     def test_insecure_key_directory_permissions_are_rejected(self):
         os.chmod(self.key_dir, 0o755)
+
+        with self.assertRaises(TOTPEncryptionError):
+            self.encrypt()
+
+
+    def test_key_with_multiple_hard_links_is_rejected(self):
+        original_fstat = os.fstat
+
+        def fake_fstat(fd):
+            info = original_fstat(fd)
+            return SimpleNamespace(
+                st_mode=info.st_mode,
+                st_uid=info.st_uid,
+                st_nlink=2,
+            )
+
+        with patch(
+            "app.security.totp_crypto.os.fstat",
+            side_effect=fake_fstat,
+        ):
+            with self.assertRaises(TOTPEncryptionError):
+                self.encrypt()
+
+    def test_hard_link_key_is_rejected(self):
+        linked_key = self.key_dir / "linked.key"
+
+        try:
+            os.link(self.key_file, linked_key)
+        except (OSError, AttributeError) as exc:
+            self.skipTest(f"Hard links are unavailable: {exc}")
 
         with self.assertRaises(TOTPEncryptionError):
             self.encrypt()

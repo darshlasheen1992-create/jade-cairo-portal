@@ -91,6 +91,11 @@ def _load_key(key_file: Path = KEY_FILE) -> bytes:
         if info.st_uid != os.getuid():
             raise TOTPEncryptionError("Encryption key has an unexpected owner")
 
+        if info.st_nlink != 1:
+            raise TOTPEncryptionError(
+                "Encryption key must not have hard links"
+            )
+
         if stat.S_IMODE(info.st_mode) != 0o600:
             raise TOTPEncryptionError("Encryption key permissions must be 600")
 
