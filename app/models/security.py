@@ -7,6 +7,7 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     JSON,
@@ -181,14 +182,33 @@ class SecurityEvent(Base):
 
 
 class AdminSecuritySettings(Base):
-    """Security settings belonging to the single Admin account."""
+    """Security settings belonging only to the Admin account."""
 
     __tablename__ = "admin_security_settings"
 
+    __table_args__ = (
+        CheckConstraint(
+            "role = 'admin'",
+            name="ck_admin_security_settings_role",
+        ),
+        ForeignKeyConstraint(
+            ["user_id", "role"],
+            ["users.id", "users.role"],
+            ondelete="RESTRICT",
+            name="fk_admin_security_settings_admin_user",
+        ),
+    )
+
     user_id: Mapped[str] = mapped_column(
         String(36),
-        ForeignKey("users.id", ondelete="RESTRICT"),
         primary_key=True,
+    )
+
+    role: Mapped[str] = mapped_column(
+        String(16),
+        nullable=False,
+        default="admin",
+        server_default="admin",
     )
 
     pin_hash: Mapped[str] = mapped_column(

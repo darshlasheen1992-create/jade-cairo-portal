@@ -38,7 +38,8 @@ def upgrade() -> None:
     sa.CheckConstraint("role IN ('admin', 'technician', 'visitor')", name='ck_users_role'),
     sa.CheckConstraint("status IN ('active', 'suspended', 'deleted')", name='ck_users_status'),
     sa.ForeignKeyConstraint(['created_by_user_id'], ['users.id'], ondelete='RESTRICT'),
-    sa.PrimaryKeyConstraint('id')
+    sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('id', 'role', name='uq_users_id_role')
     )
     op.create_index(
         'uq_users_username_lower',
@@ -51,9 +52,11 @@ def upgrade() -> None:
 
     op.create_table('admin_security_settings',
     sa.Column('user_id', sa.String(length=36), nullable=False),
+    sa.Column('role', sa.String(length=16), server_default='admin', nullable=False),
     sa.Column('pin_hash', sa.Text(), nullable=False),
     sa.Column('pin_changed_at', sa.DateTime(timezone=True), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
-    sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='RESTRICT'),
+    sa.CheckConstraint("role = 'admin'", name='ck_admin_security_settings_role'),
+    sa.ForeignKeyConstraint(['user_id', 'role'], ['users.id', 'users.role'], ondelete='RESTRICT', name='fk_admin_security_settings_admin_user'),
     sa.PrimaryKeyConstraint('user_id')
     )
     op.create_table('login_security_states',

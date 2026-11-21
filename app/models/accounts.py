@@ -11,6 +11,7 @@ from sqlalchemy import (
     Index,
     String,
     Text,
+    UniqueConstraint,
     func,
     text,
 )
@@ -32,6 +33,11 @@ class User(Base):
         CheckConstraint(
             "status IN ('active', 'suspended', 'deleted')",
             name="ck_users_status",
+        ),
+        UniqueConstraint(
+            "id",
+            "role",
+            name="uq_users_id_role",
         ),
         Index(
             "uq_users_username_lower",
