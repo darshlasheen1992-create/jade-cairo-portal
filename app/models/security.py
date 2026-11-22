@@ -188,14 +188,6 @@ class AdminSecuritySettings(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "totp_enabled_at IS NULL OR totp_secret_encrypted IS NOT NULL",
-            name="ck_admin_totp_enabled_has_secret",
-        ),
-        CheckConstraint(
-            "totp_last_accepted_step IS NULL OR totp_last_accepted_step >= 0",
-            name="ck_admin_totp_last_step_nonnegative",
-        ),
-        CheckConstraint(
             "role = 'admin'",
             name="ck_admin_security_settings_role",
         ),
@@ -228,19 +220,4 @@ class AdminSecuritySettings(Base):
         DateTime(timezone=True),
         nullable=False,
         server_default=func.now(),
-    )
-
-    totp_secret_encrypted: Mapped[str | None] = mapped_column(
-        Text,
-        nullable=True,
-    )
-
-    totp_enabled_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True,
-    )
-
-    totp_last_accepted_step: Mapped[int | None] = mapped_column(
-        Integer,
-        nullable=True,
     )
