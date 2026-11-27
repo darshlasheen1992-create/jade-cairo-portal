@@ -204,10 +204,44 @@ class SessionValidationTests(unittest.TestCase):
 
         self.assertFalse(result.authenticated)
 
+    def test_oversized_token_is_rejected(self):
+        result = self.validate(token="x" * 513)
+
+        self.assertFalse(result.authenticated)
+
     def test_empty_token_is_rejected(self):
         result = self.validate(token="")
 
         self.assertFalse(result.authenticated)
+
+    def test_expiration_timestamp_rejects_recently_active_session(self):
+        with self.Session() as session:
+            stored = session.scalar(select(UserSession))
+            stored.expires_at = self.now + timedelta(minutes=5)
+            session.commit()
+
+        result = self.validate(now=self.now + timedelta(minutes=6))
+
+        self.assertFalse(result.authenticated)
+        stored = self.get_stored_session()
+        self.assertIsNotNone(stored.revoked_at)
+        self.assertEqual(stored.revocation_reason, "idle_timeout")
+
+    def test_failed_validation_does_not_renew_session(self):
+        with self.Session() as session:
+            stored = session.scalar(select(UserSession))
+            stored.revoked_at = self.now
+            stored.revocation_reason = "manual_revocation"
+            original_activity = stored.last_activity_at
+            original_expiry = stored.expires_at
+            session.commit()
+
+        result = self.validate(now=self.now + timedelta(minutes=3))
+
+        self.assertFalse(result.authenticated)
+        stored = self.get_stored_session()
+        self.assertEqual(stored.last_activity_at, original_activity)
+        self.assertEqual(stored.expires_at, original_expiry)
 
     def test_forced_password_change_status_is_returned(self):
         with self.Session() as session:
