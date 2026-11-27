@@ -3,8 +3,7 @@
 import os
 import secrets
 
-from flask import Flask
-
+from flask import Flask, current_app, g
 from app.database import create_database_engine, create_session_factory
 from app import models
 from config.production import ProductionConfig
@@ -53,5 +52,20 @@ def create_app(config_name=None, test_config=None):
     app.extensions["jade_cairo_engine"] = engine
     app.extensions["jade_cairo_session_factory"] = session_factory
     app.extensions["jade_cairo_models"] = models
-
+    app.teardown_appcontext(_close_db_session)
     return app
+def get_db_session():
+    if "jade_cairo_db_session" not in g:
+        session_factory = current_app.extensions[
+            "jade_cairo_session_factory"
+        ]
+        g.jade_cairo_db_session = session_factory()
+
+    return g.jade_cairo_db_session
+
+
+def _close_db_session(exception=None):
+    db_session = g.pop("jade_cairo_db_session", None)
+
+    if db_session is not None:
+        db_session.close()
