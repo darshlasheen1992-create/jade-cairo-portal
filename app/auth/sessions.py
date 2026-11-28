@@ -140,10 +140,16 @@ def validate_session(
 
             return SessionValidationResult(authenticated=False)
 
-        user_session.last_activity_at = current_time
-        user_session.expires_at = current_time + timedelta(
-            minutes=SESSION_IDLE_MINUTES
+        new_last_activity = max(last_activity, current_time)
+        new_expires_at = max(
+            expires_at,
+            new_last_activity + timedelta(
+                minutes=SESSION_IDLE_MINUTES
+            ),
         )
+
+        user_session.last_activity_at = new_last_activity
+        user_session.expires_at = new_expires_at
 
         validation_result = SessionValidationResult(
             authenticated=True,

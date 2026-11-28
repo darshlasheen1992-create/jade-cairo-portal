@@ -111,6 +111,27 @@ class SessionValidationTests(unittest.TestCase):
             request_time + timedelta(minutes=10),
         )
 
+    def test_older_request_does_not_move_session_timestamps_backwards(self):
+        newer_time = self.now + timedelta(minutes=5)
+        older_time = self.now + timedelta(minutes=2)
+
+        newer_result = self.validate(now=newer_time)
+        older_result = self.validate(now=older_time)
+
+        self.assertTrue(newer_result.authenticated)
+        self.assertTrue(older_result.authenticated)
+
+        stored = self.get_stored_session()
+
+        self.assertEqual(
+            _as_utc(stored.last_activity_at),
+            newer_time,
+        )
+        self.assertEqual(
+            _as_utc(stored.expires_at),
+            newer_time + timedelta(minutes=10),
+        )
+
     def test_session_expires_at_exact_ten_minute_boundary(self):
         expiry_time = self.now + timedelta(minutes=10)
 
