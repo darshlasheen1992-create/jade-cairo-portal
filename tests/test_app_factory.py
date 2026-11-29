@@ -58,13 +58,18 @@ def test_production_rejects_test_config():
 def test_production_rejects_missing_environment_settings(monkeypatch):
     monkeypatch.setenv("SECRET_KEY", "")
     monkeypatch.setenv("DATABASE_URL", "")
-
     with pytest.raises(RuntimeError, match="SECRET_KEY.*DATABASE_URL"):
         create_app("production")
 
 
+def test_production_rejects_short_secret_key(monkeypatch):
+    monkeypatch.setenv("SECRET_KEY", "short-secret")
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    with pytest.raises(RuntimeError, match="SECRET_KEY must be at least 32 bytes"):
+        create_app("production")
+
 def test_production_loads_runtime_environment_settings(monkeypatch):
-    monkeypatch.setenv("SECRET_KEY", "production-test-secret")
+    monkeypatch.setenv("SECRET_KEY", "a" * 64)
     monkeypatch.setenv("DATABASE_URL", "sqlite://")
 
     app = create_app("production")
@@ -72,7 +77,7 @@ def test_production_loads_runtime_environment_settings(monkeypatch):
 
     try:
         assert app.config["ENVIRONMENT"] == "production"
-        assert app.config["SECRET_KEY"] == "production-test-secret"
+        assert app.config["SECRET_KEY"] == "a" * 64
         assert app.config["DATABASE_URL"] == "sqlite://"
         assert app.config["SESSION_COOKIE_SECURE"] is True
         assert inspect(engine).get_table_names() == []

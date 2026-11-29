@@ -40,3 +40,5 @@ class ProductionConfig:
                 "Missing required production settings: "
                 + ", ".join(missing)
             )
+        if not isinstance(secret_key, str) or len(secret_key.encode("utf-8")) < 32:
+            raise RuntimeError("SECRET_KEY must be at least 32 bytes")
