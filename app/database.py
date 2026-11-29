@@ -35,10 +35,12 @@ def create_database_engine(database_url: str):
             connection_record,
         ):
             cursor = dbapi_connection.cursor()
+            database_path = dbapi_connection.execute("PRAGMA database_list").fetchone()[2]
+            if database_path:
+                cursor.execute("PRAGMA journal_mode=WAL")
             cursor.execute("PRAGMA foreign_keys=ON")
             cursor.execute("PRAGMA busy_timeout=10000")
             cursor.close()
-
     return engine
 
 
