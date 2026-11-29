@@ -34,7 +34,7 @@ class PrimaryAdminProtectionTests(unittest.TestCase):
         self.technician_id = "00000000-0000-4000-8000-000000000002"
 
         try:
-            command.upgrade(self.config, "e37e850140ce")
+            command.upgrade(self.config, "head")
             self._insert_test_users()
         except Exception:
             self.environment.stop()
@@ -108,15 +108,42 @@ class PrimaryAdminProtectionTests(unittest.TestCase):
             "primary_admin_identity_immutable",
         )
 
-    def test_admin_status_cannot_be_changed(self):
-        for status in ("suspended", "deleted"):
-            with self.subTest(status=status):
-                self._assert_blocked(
-                    "UPDATE users SET status = ? WHERE id = ?",
-                    (status, self.admin_id),
-                    "primary_admin_identity_immutable",
-                )
 
+    def test_admin_can_be_suspended_and_reactivated(self):
+        connection = self._connect()
+        try:
+            connection.execute(
+                "UPDATE users SET status = ? WHERE id = ?",
+                ("suspended", self.admin_id),
+            )
+            connection.commit()
+
+            row = connection.execute(
+                "SELECT status FROM users WHERE id = ?",
+                (self.admin_id,),
+            ).fetchone()
+            self.assertEqual(row[0], "suspended")
+
+            connection.execute(
+                "UPDATE users SET status = ? WHERE id = ?",
+                ("active", self.admin_id),
+            )
+            connection.commit()
+
+            row = connection.execute(
+                "SELECT status FROM users WHERE id = ?",
+                (self.admin_id,),
+            ).fetchone()
+            self.assertEqual(row[0], "active")
+        finally:
+            connection.close()
+
+    def test_admin_cannot_be_soft_deleted(self):
+        self._assert_blocked(
+            "UPDATE users SET status = ? WHERE id = ?",
+            ("deleted", self.admin_id),
+            "primary_admin_cannot_be_deleted",
+        )
     def test_admin_id_cannot_be_changed(self):
         self._assert_blocked(
             "UPDATE users SET id = ? WHERE id = ?",
@@ -199,6 +226,21 @@ class PrimaryAdminProtectionTests(unittest.TestCase):
             self.assertIsNone(remaining)
         finally:
             connection.close()
+
+    def test_downgrade_restores_original_admin_status_protection(self):
+        command.downgrade(self.config, "b8c41e2d9f60")
+
+        self._assert_blocked(
+            "UPDATE users SET status = ? WHERE id = ?",
+            ("suspended", self.admin_id),
+            "primary_admin_identity_immutable",
+        )
+
+        self._assert_blocked(
+            "DELETE FROM users WHERE id = ?",
+            (self.admin_id,),
+            "primary_admin_cannot_be_deleted",
+        )
 
     def test_downgrade_removes_admin_protection_triggers(self):
         command.downgrade(self.config, "c053449c5cc7")
