@@ -3,6 +3,7 @@
 import os
 import secrets
 
+from pathlib import Path
 from flask import Flask, current_app, g
 from app.database import create_database_engine, create_session_factory
 from app import models
@@ -27,7 +28,8 @@ def create_app(config_name=None, test_config=None):
     if config_name == "production" and test_config is not None:
         raise ValueError("test_config is not allowed in production")
 
-    app = Flask(__name__)
+    root_dir = Path(__file__).resolve().parent.parent
+    app = Flask(__name__, template_folder=str(root_dir / "templates"), static_folder=str(root_dir / "static"))
     app.config.from_object(_CONFIGS[config_name])
 
     if config_name == "production":
@@ -52,6 +54,8 @@ def create_app(config_name=None, test_config=None):
     app.extensions["jade_cairo_engine"] = engine
     app.extensions["jade_cairo_session_factory"] = session_factory
     app.extensions["jade_cairo_models"] = models
+    from app.api.routes import api_bp
+    app.register_blueprint(api_bp)
     app.teardown_appcontext(_close_db_session)
     return app
 def get_db_session():
