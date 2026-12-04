@@ -4,7 +4,7 @@ import os
 import secrets
 
 from pathlib import Path
-from flask import Flask, current_app, g
+from flask import Flask, current_app, g, send_from_directory
 from app.database import create_database_engine, create_session_factory
 from app import models
 from config.production import ProductionConfig
@@ -57,6 +57,11 @@ def create_app(config_name=None, test_config=None):
     from app.api.routes import api_bp
     app.register_blueprint(api_bp)
     app.teardown_appcontext(_close_db_session)
+    if config_name == "development":
+        @app.get("/")
+        def dev_preview_index():
+            return send_from_directory(str(root_dir / "sandbox_preview"), "index.html")
+
     return app
 def get_db_session():
     if "jade_cairo_db_session" not in g:
