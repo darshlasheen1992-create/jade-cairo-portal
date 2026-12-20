@@ -3,7 +3,9 @@
   "status": "online",
   "url": "https://freight-emerald-modify-penetration.trycloudflare.com",
   "lan_https": "https://192.168.1.30:5443",
+  "lan_http": "http://192.168.1.30:5000",
+  "provider": "cloudflare",
   "public_tag": "635393da4278e93e",
-  "updated_at": "2026-12-20 21:51:06",
-  "ts": 1797796266
+  "updated_at": "2026-12-20 21:51:27",
+  "ts": 1797796287
 }
