@@ -1,11 +1,11 @@
 {
   "v": "v120",
   "status": "online",
-  "url": "https://polar-resolutions-gore-entering.trycloudflare.com",
+  "url": "https://angular-wincing-hunter.ngrok-free.dev",
   "lan_https": "https://172.18.51.198:5443",
   "lan_http": "http://172.18.51.198:5000",
-  "provider": "cloudflare",
+  "provider": "ngrok-static",
   "public_tag": "635393da4278e93e",
-  "updated_at": "2026-12-22 00:51:39",
-  "ts": 1797893499
+  "updated_at": "2026-12-22 01:14:24",
+  "ts": 1797894864
 }
