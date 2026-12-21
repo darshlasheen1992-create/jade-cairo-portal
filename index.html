@@ -6,153 +6,113 @@
   <meta name="theme-color" content="#0F459A">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="JADE PANELS">
-  <title>JADE TEXTILE CAIRO. ELECTRICAL PANELS. — البوابة الثابتة</title>
+  <title>JADE TEXTILE CAIRO. ELECTRICAL PANELS.</title>
   <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.json">
   <style>
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
       min-height: 100dvh;
+      background: #F4F7FB;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      color: #0F172A;
+    }
+    body {
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: linear-gradient(155deg, #071D42 0%, #0F459A 55%, #0A2E6B 100%);
-      color: #0F172A;
     }
-    .card {
+    /* Subtle silent spinner only (no splash card, no images, no portal banner on open!) */
+    #silent-loader {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(15, 69, 154, 0.16);
+      border-top-color: #0F459A;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Shown ONLY if server is genuinely turned OFF after all fast probes complete */
+    #offline-card {
+      display: none;
       width: 100%;
-      max-width: 410px;
+      max-width: 380px;
       background: #FFFFFF;
-      border-radius: 22px;
-      padding: 24px 20px 20px;
+      border-radius: 18px;
+      padding: 20px 18px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
-      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      border: 1px solid #E2E8F0;
     }
     .brand {
       direction: ltr;
       font-weight: 900;
       color: #0F459A;
-      font-size: 16.5px;
-      line-height: 1.22;
-      letter-spacing: 0.3px;
-      margin-bottom: 4px;
+      font-size: 15px;
+      line-height: 1.25;
+      margin-bottom: 10px;
     }
-    .brand span {
-      display: block;
-      font-size: 14px;
-      color: #1E40AF;
-    }
-    .sub {
-      font-size: 12.2px;
-      font-weight: 800;
-      color: #64748B;
-      margin-bottom: 16px;
-    }
-    .status-box {
-      border-radius: 14px;
-      padding: 14px 13px;
-      font-size: 13.2px;
+    .msg {
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.8px;
       font-weight: 800;
       line-height: 1.55;
-      background: #EFF6FF;
-      color: #1E3A8A;
-      border: 1.5px solid #BFDBFE;
-      margin-bottom: 12px;
-      transition: all 0.2s ease;
-    }
-    .status-box.ok {
-      background: #ECFDF5;
-      color: #065F46;
-      border-color: #6EE7B7;
-    }
-    .status-box.wait {
       background: #FFFBEB;
       color: #92400E;
-      border-color: #FCD34D;
+      border: 1px solid #FDE68A;
+      margin-bottom: 12px;
     }
-    .spinner {
-      display: inline-block;
-      width: 18px;
-      height: 18px;
-      border: 2.6px solid rgba(15, 69, 154, 0.22);
-      border-top-color: #0F459A;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      vertical-align: middle;
-      margin-left: 7px;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
     .btn {
       display: block;
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
       border: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
       cursor: pointer;
       text-decoration: none;
-      margin-top: 8px;
-    }
-    .btn-primary {
       background: #0F459A;
       color: #FFFFFF;
+      margin-top: 7px;
     }
-    .btn-lan {
+    .btn-sec {
       background: #F1F5F9;
       color: #0F459A;
-      border: 1.5px solid #CBD5E1;
-    }
-    .meta {
-      margin-top: 12px;
-      font-size: 11px;
-      color: #94A3B8;
-      direction: ltr;
+      border: 1px solid #CBD5E1;
     }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="./icon-192.png" alt="JADE" style="width:76px;height:76px;border-radius:18px;box-shadow:0 10px 25px rgba(15,69,154,0.32);border:2px solid rgba(255,255,255,0.85);margin-bottom:12px;">
-    <div class="brand">JADE TEXTILE CAIRO.<span>ELECTRICAL PANELS.</span></div>
-    <div class="sub">بوابة الاتصال الذكية الثابتة بالسيرفر</div>
+  <div id="silent-loader" aria-label="Loading"></div>
 
-    <div id="st-box" class="status-box">
-      <span class="spinner"></span>
-      <span id="st-txt">جاري البحث عن عنوان السيرفر النشط وتوصيلك تلقائياً...</span>
+  <div id="offline-card">
+    <div class="brand">JADE TEXTILE CAIRO.<br>ELECTRICAL PANELS.</div>
+    <div class="msg">
+      ⏸️ السيرفر متوقف حالياً في Termux<br>
+      <span style="font-size:11.6px;font-weight:700;">شغّل أمر <code dir="ltr">Jade</code> أو <code dir="ltr">jade</code> وسيفتح التطبيق تلقائياً فوراً.</span>
     </div>
-
-    <a id="btn-direct" href="#" class="btn btn-primary hidden">🚀 فتح التطبيق الآن</a>
-    <button id="btn-retry" type="button" class="btn btn-primary hidden" onclick="connectNow(true)">🔄 فحص الاتصال الآن</button>
-    <a id="btn-lan" href="#" class="btn btn-lan hidden">📡 الفتح عبر واي فاي المصنع الداخلي</a>
-
-    <div id="meta-line" class="meta">JADE Smart Portal v121</div>
+    <button type="button" class="btn" onclick="triggerManualRetry()">🔄 إعادة الاتصال الآن</button>
+    <a id="btn-lan" href="#" class="btn btn-sec hidden">📡 فتح عبر شبكة المصنع المحلية</a>
   </div>
 
   <script>
   (function () {
     "use strict";
-    var CFG = {"portal_id": "jade_cairo_3f8b196b74bbf42c98d65259", "public_tag": "635393da4278e93e", "ntfy_poll": "https://ntfy.sh/jade_cairo_3f8b196b74bbf42c98d65259/json?poll=1&since=latest", "ntfy_sse": "https://ntfy.sh/jade_cairo_3f8b196b74bbf42c98d65259/sse", "gist_api": "https://api.github.com/gists/62a4f6f6cc60ba3c1f49e28d25519233", "gist_raw": "https://gist.githubusercontent.com/darshlasheen1992-create/62a4f6f6cc60ba3c1f49e28d25519233/raw/jade_live.json", "has_local_json": true, "seed_url": "https://freight-emerald-modify-penetration.trycloudflare.com", "seed_lan_https": "https://192.168.1.30:5443"};
+    var CFG = {"portal_id": "jade_cairo_3f8b196b74bbf42c98d65259", "public_tag": "635393da4278e93e", "ntfy_poll": "https://ntfy.sh/jade_cairo_3f8b196b74bbf42c98d65259/json?poll=1&since=latest", "ntfy_sse": "https://ntfy.sh/jade_cairo_3f8b196b74bbf42c98d65259/sse", "gist_api": "https://api.github.com/gists/62a4f6f6cc60ba3c1f49e28d25519233", "gist_raw": "https://gist.githubusercontent.com/darshlasheen1992-create/62a4f6f6cc60ba3c1f49e28d25519233/raw/jade_live.json", "repo_raw": "https://raw.githubusercontent.com/darshlasheen1992-create/jade-cairo-portal/main/jade_live.json", "pages_json": "https://darshlasheen1992-create.github.io/jade-cairo-portal/jade_live.json", "has_local_json": true, "seed_url": "https://bra-entry-existence-nearby.trycloudflare.com", "seed_lan_https": "https://192.168.1.30:5443", "local_self": "http://127.0.0.1:5000"};
     var LS_LAST = "jade_portal_last_url_v120";
-    var busy = false;
     var redirected = false;
+    var testedInRound = {};
     var sseConn = null;
-
-    function setStatus(cls, htmlTxt) {
-      var box = document.getElementById("st-box");
-      if (!box) return;
-      box.className = "status-box" + (cls ? (" " + cls) : "");
-      box.innerHTML = htmlTxt;
-    }
+    var offlineTimer = null;
 
     function cleanUrl(u) {
-      var s = String(u || "").trim().replace(/\/+$/, "");
+      var s = String(u || "").trim().replace(/[/]+$/, "");
       if (s.indexOf("https://") === 0 || s.indexOf("http://") === 0) return s;
       return "";
     }
@@ -163,7 +123,7 @@
         var t = setTimeout(function () {
           if (ctrl) { try { ctrl.abort(); } catch (_) {} }
           reject(new Error("timeout"));
-        }, ms || 6500);
+        }, ms || 5000);
         var fOpts = Object.assign({ mode: "cors", credentials: "omit", cache: "no-store" }, opts || {});
         if (ctrl) fOpts.signal = ctrl.signal;
         fetch(url, fOpts).then(
@@ -173,180 +133,156 @@
       });
     }
 
-    async function verifyCandidateUrl(baseUrl) {
-      var u = cleanUrl(baseUrl);
-      if (!u) return false;
+    function goLiveImmediate(targetUrl) {
+      if (redirected) return;
+      var u = cleanUrl(targetUrl);
+      if (!u) return;
+      redirected = true;
+      if (offlineTimer) { clearTimeout(offlineTimer); offlineTimer = null; }
+      if (u.indexOf("127.0.0.1") === -1) {
+        try { localStorage.setItem(LS_LAST, u); } catch (_) {}
+      }
+      window.location.replace(u + "/");
+    }
+
+    async function probeAndJumpIfAlive(rawCandidate, timeoutMs) {
+      if (redirected) return false;
+      var u = cleanUrl(rawCandidate);
+      if (!u || testedInRound[u]) return false;
+      testedInRound[u] = true;
       try {
-        var r = await fetchTimeout(u + "/api/portal-ping-v120?_t=" + Date.now(), {}, 6500);
+        var r = await fetchTimeout(u + "/api/portal-ping-v120?_t=" + Date.now(), {}, timeoutMs || 5000);
         if (!r || !r.ok) return false;
         var d = await r.json();
         if (d && d.ok) {
           if (CFG.public_tag && d.public_tag && d.public_tag !== CFG.public_tag) return false;
+          goLiveImmediate(u);
           return true;
         }
       } catch (_) {}
       return false;
     }
 
-    async function fetchBeaconFromNtfy() {
-      if (!CFG.ntfy_poll) return null;
+    function handleDiscoveredBeacon(b) {
+      if (!b || redirected) return;
+      if (b.lan_https) {
+        var cleanLan = cleanUrl(b.lan_https);
+        var btnLan = document.getElementById("btn-lan");
+        if (btnLan && cleanLan) {
+          btnLan.href = cleanLan + "/";
+          btnLan.classList.remove("hidden");
+        }
+      }
+      if (b.url) probeAndJumpIfAlive(b.url, 5500);
+      if (b.lan_https) probeAndJumpIfAlive(b.lan_https, 2600);
+    }
+
+    async function pullJsonBeacon(url, sameOrigin) {
+      if (!url || redirected) return;
       try {
-        var r = await fetchTimeout(CFG.ntfy_poll + "&_t=" + Date.now(), {}, 6500);
-        if (!r || !r.ok) return null;
-        var txt = await r.text();
-        var lines = txt.split(/\r?\n/).filter(Boolean);
+        var r = await fetchTimeout(url + (url.indexOf("?") === -1 ? "?" : "&") + "_t=" + Date.now(), sameOrigin ? { mode: "same-origin" } : {}, 5500);
+        if (r && r.ok) {
+          var d = await r.json();
+          if (d && d.files && d.files["jade_live.json"] && d.files["jade_live.json"].content) {
+            handleDiscoveredBeacon(JSON.parse(d.files["jade_live.json"].content));
+          } else if (d && (d.url || d.lan_https)) {
+            handleDiscoveredBeacon(d);
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function pullNtfyBeacon() {
+      if (!CFG.ntfy_poll || redirected) return;
+      try {
+        var r = await fetchTimeout(CFG.ntfy_poll + "&_t=" + Date.now(), {}, 5500);
+        if (!r || !r.ok) return;
+        var lines = (await r.text()).split("\n").filter(Boolean);
         var best = null;
         for (var i = lines.length - 1; i >= 0; i--) {
           try {
             var ev = JSON.parse(lines[i]);
             if (ev && ev.event === "message" && ev.message) {
-              var payload = JSON.parse(ev.message);
-              if (payload && (payload.url || payload.lan_https)) {
-                if (!best || Number(payload.ts || 0) >= Number(best.ts || 0)) best = payload;
+              var p = JSON.parse(ev.message);
+              if (p && (p.url || p.lan_https)) {
+                if (!best || Number(p.ts || 0) >= Number(best.ts || 0)) best = p;
               }
             }
           } catch (_) {}
         }
-        return best;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    async function fetchBeaconFromGist() {
-      if (CFG.gist_api) {
-        try {
-          var r = await fetchTimeout(CFG.gist_api + "?_t=" + Date.now(), {}, 6000);
-          if (r && r.ok) {
-            var g = await r.json();
-            if (g && g.files && g.files["jade_live.json"] && g.files["jade_live.json"].content) {
-              return JSON.parse(g.files["jade_live.json"].content);
-            }
-          }
-        } catch (_) {}
-      }
-      if (CFG.gist_raw) {
-        try {
-          var r2 = await fetchTimeout(CFG.gist_raw + "?_t=" + Date.now(), {}, 6000);
-          if (r2 && r2.ok) return await r2.json();
-        } catch (_) {}
-      }
-      return null;
-    }
-
-    async function fetchBeaconFromLocalPages() {
-      if (!CFG.has_local_json) return null;
-      try {
-        var r = await fetchTimeout("./jade_live.json?_t=" + Date.now(), { mode: "same-origin" }, 4500);
-        if (r && r.ok) return await r.json();
+        if (best) handleDiscoveredBeacon(best);
       } catch (_) {}
-      return null;
-    }
-
-    function goLive(targetUrl) {
-      if (redirected) return;
-      redirected = true;
-      try { localStorage.setItem(LS_LAST, targetUrl); } catch (_) {}
-      var btnD = document.getElementById("btn-direct");
-      if (btnD) {
-        btnD.href = targetUrl + "/";
-        btnD.classList.remove("hidden");
-      }
-      setStatus("ok", "✅ تم الاتصال بسيرفر المصنع بنجاح — جاري فتح التطبيق...");
-      setTimeout(function () {
-        window.location.replace(targetUrl + "/");
-      }, 120);
-    }
-
-    function updateLanButton(lanUrl) {
-      var cleanLan = cleanUrl(lanUrl || CFG.seed_lan_https);
-      var btnLan = document.getElementById("btn-lan");
-      if (btnLan && cleanLan) {
-        btnLan.href = cleanLan + "/";
-        btnLan.classList.remove("hidden");
-      }
     }
 
     function ensureLiveSseListener() {
       if (sseConn || typeof EventSource === "undefined" || !CFG.ntfy_sse) return;
       try {
         sseConn = new EventSource(CFG.ntfy_sse);
-        sseConn.onmessage = async function (ev) {
+        sseConn.onmessage = function (ev) {
           try {
             var outer = JSON.parse(ev.data || "{}");
             var msg = outer && outer.message ? JSON.parse(outer.message) : outer;
-            if (msg && msg.url && msg.status !== "offline") {
-              if (await verifyCandidateUrl(msg.url)) {
-                goLive(cleanUrl(msg.url));
-              }
+            if (msg && (msg.url || msg.lan_https)) {
+              testedInRound = {};
+              handleDiscoveredBeacon(msg);
             }
           } catch (_) {}
         };
       } catch (_) {}
     }
 
-    window.connectNow = async function (isManual) {
-      if (busy || redirected) return;
-      busy = true;
-      if (isManual) {
-        setStatus("", '<span class="spinner"></span> جاري فحص السيرفر الآن...');
+    function runFastParallelConnect() {
+      if (redirected) return;
+      testedInRound = {};
+
+      // 1. Instant direct probes (0ms start — server phone localhost 5ms, last live tunnel 150ms, Factory Wi-Fi 25ms!)
+      if (window.location.protocol === "file:") {
+        probeAndJumpIfAlive(CFG.local_self, 1200);
       }
       try {
-        updateLanButton(CFG.seed_lan_https);
-
-        var results = await Promise.all([
-          fetchBeaconFromNtfy(),
-          fetchBeaconFromGist(),
-          fetchBeaconFromLocalPages()
-        ]);
-
-        var beacons = results.filter(Boolean).sort(function (a, b) {
-          return Number(b.ts || 0) - Number(a.ts || 0);
-        });
-
-        var candidates = [];
-        beacons.forEach(function (b) {
-          if (b.lan_https) updateLanButton(b.lan_https);
-          var u = cleanUrl(b.url);
-          if (u && candidates.indexOf(u) === -1) candidates.push(u);
-          if (b.updated_at) {
-            var ml = document.getElementById("meta-line");
-            if (ml) ml.textContent = "Last Server Sync: " + b.updated_at;
-          }
-        });
-
-        try {
-          var lastSaved = cleanUrl(localStorage.getItem(LS_LAST));
-          if (lastSaved && candidates.indexOf(lastSaved) === -1) candidates.push(lastSaved);
-        } catch (_) {}
-        if (CFG.seed_url && candidates.indexOf(cleanUrl(CFG.seed_url)) === -1) {
-          candidates.push(cleanUrl(CFG.seed_url));
-        }
-
-        for (var i = 0; i < candidates.length; i++) {
-          if (await verifyCandidateUrl(candidates[i])) {
-            goLive(candidates[i]);
-            return;
-          }
-        }
-
-        // Server is currently closed/offline -> wait gracefully & auto-open via SSE + 7s retry
-        setStatus(
-          "wait",
-          "⏸️ السيرفر المركزي متوقف حالياً<br><span style=\"font-size:11.8px;font-weight:700;\">اترك هذه الصفحة مفتوحة — سيتم فتح التطبيق تلقائياً فور تشغيل السيرفر بدون طلب رابط جديد.</span>"
-        );
-        var btnR = document.getElementById("btn-retry");
-        if (btnR) btnR.classList.remove("hidden");
-        ensureLiveSseListener();
-      } finally {
-        busy = false;
+        var lastU = cleanUrl(localStorage.getItem(LS_LAST));
+        if (lastU) probeAndJumpIfAlive(lastU, 4200);
+      } catch (_) {}
+      if (CFG.seed_url) probeAndJumpIfAlive(CFG.seed_url, 4500);
+      if (CFG.seed_lan_https) {
+        var bL = document.getElementById("btn-lan");
+        if (bL) { bL.href = cleanUrl(CFG.seed_lan_https) + "/"; bL.classList.remove("hidden"); }
+        probeAndJumpIfAlive(CFG.seed_lan_https, 2200);
       }
+
+      // 2. Parallel cloud beacon discovery — each triggers probeAndJumpIfAlive immediately upon resolving!
+      pullJsonBeacon(CFG.gist_api, false);
+      pullJsonBeacon(CFG.gist_raw, false);
+      pullJsonBeacon(CFG.repo_raw, false);
+      pullJsonBeacon(CFG.pages_json, false);
+      if (CFG.has_local_json) pullJsonBeacon("./jade_live.json", true);
+      pullNtfyBeacon();
+    }
+
+    window.triggerManualRetry = function () {
+      var oc = document.getElementById("offline-card");
+      var sl = document.getElementById("silent-loader");
+      if (oc) oc.style.display = "none";
+      if (sl) sl.style.display = "block";
+      runFastParallelConnect();
+      if (offlineTimer) clearTimeout(offlineTimer);
+      offlineTimer = setTimeout(showOfflineIfStillWaiting, 5200);
     };
 
-    window.connectNow(false);
+    function showOfflineIfStillWaiting() {
+      if (redirected) return;
+      var sl = document.getElementById("silent-loader");
+      var oc = document.getElementById("offline-card");
+      if (sl) sl.style.display = "none";
+      if (oc) oc.style.display = "block";
+      ensureLiveSseListener();
+    }
+
+    runFastParallelConnect();
+    offlineTimer = setTimeout(showOfflineIfStillWaiting, 5500);
     setInterval(function () {
-      if (!redirected) window.connectNow(false);
-    }, 7000);
+      if (!redirected) runFastParallelConnect();
+    }, 6000);
   })();
   </script>
 </body>
