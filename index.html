@@ -145,21 +145,70 @@
       window.location.replace(u + "/");
     }
 
+    function probeImagePingV126(u, timeoutMs) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        var done = false;
+        var tm = setTimeout(function () {
+          if (!done) { done = true; resolve(false); }
+        }, timeoutMs || 4500);
+        img.onload = function () {
+          if (!done) {
+            done = true;
+            clearTimeout(tm);
+            resolve(img.naturalWidth === 2 && img.naturalHeight === 2);
+          }
+        };
+        img.onerror = function () {
+          if (!done) { done = true; clearTimeout(tm); resolve(false); }
+        };
+        img.src = u + "/api/portal-ping-v126.png?tag=" + encodeURIComponent((CFG && CFG.public_tag) || "") + "&_t=" + Date.now();
+      });
+    }
+
+    async function probeJsonPingV126(u, timeoutMs) {
+      try {
+        var r = await fetchTimeout(
+          u + "/api/portal-ping-v120?_t=" + Date.now(),
+          { headers: { "ngrok-skip-browser-warning": "1" } },
+          timeoutMs || 5000
+        );
+        if (!r || !r.ok) return false;
+        var d = await r.json();
+        if (d && d.ok) {
+          if (CFG.public_tag && d.public_tag && d.public_tag !== CFG.public_tag) return false;
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
     async function probeAndJumpIfAlive(rawCandidate, timeoutMs) {
       if (redirected) return false;
       var u = cleanUrl(rawCandidate);
       if (!u || testedInRound[u]) return false;
       testedInRound[u] = true;
-      try {
-        var r = await fetchTimeout(u + "/api/portal-ping-v120?_t=" + Date.now(), {}, timeoutMs || 5000);
-        if (!r || !r.ok) return false;
-        var d = await r.json();
-        if (d && d.ok) {
-          if (CFG.public_tag && d.public_tag && d.public_tag !== CFG.public_tag) return false;
-          goLiveImmediate(u);
-          return true;
+      var tms = timeoutMs || 5000;
+      var alive = await new Promise(function (resolve) {
+        var settled = false;
+        var pending = 2;
+        function onResult(ok) {
+          pending -= 1;
+          if (ok && !settled) {
+            settled = true;
+            resolve(true);
+          } else if (pending <= 0 && !settled) {
+            settled = true;
+            resolve(false);
+          }
         }
-      } catch (_) {}
+        probeJsonPingV126(u, tms).then(onResult, function () { onResult(false); });
+        probeImagePingV126(u, tms).then(onResult, function () { onResult(false); });
+      });
+      if (alive) {
+        goLiveImmediate(u);
+        return true;
+      }
       return false;
     }
 
@@ -168,7 +217,7 @@
       if (b.lan_https) {
         var cleanLan = cleanUrl(b.lan_https);
         var btnLan = document.getElementById("btn-lan");
-        if (btnLan && cleanLan) {
+        if (btnLan && cleanLan && cleanLan.indexOf("://192.168.") !== -1) {
           btnLan.href = cleanLan + "/";
           btnLan.classList.remove("hidden");
         }
@@ -246,7 +295,7 @@
       if (CFG.seed_url) probeAndJumpIfAlive(CFG.seed_url, 4500);
       if (CFG.seed_lan_https) {
         var bL = document.getElementById("btn-lan");
-        if (bL) { bL.href = cleanUrl(CFG.seed_lan_https) + "/"; bL.classList.remove("hidden"); }
+        if (bL && CFG.seed_lan_https.indexOf("://192.168.") !== -1) { bL.href = cleanUrl(CFG.seed_lan_https) + "/"; bL.classList.remove("hidden"); }
         probeAndJumpIfAlive(CFG.seed_lan_https, 2200);
       }
 
