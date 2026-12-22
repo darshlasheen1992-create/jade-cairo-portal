@@ -1,0 +1,28 @@
+{
+  "id": "/jade-cairo-portal/",
+  "name": "JADE TEXTILE CAIRO — ELECTRICAL PANELS",
+  "short_name": "JADE Panels",
+  "description": "نظام إدارة وفحص اللوحات الكهربائية — JADE TEXTILE CAIRO",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/jade-cairo-portal/",
+  "scope": "/jade-cairo-portal/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07234B",
+  "theme_color": "#0A3977",
+  "icons": [
+    {
+      "src": "/jade-cairo-portal/install/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/jade-cairo-portal/install/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A3977">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JADE Panels">
+  <title>تثبيت تطبيق JADE TEXTILE CAIRO</title>
+  <link rel="manifest" href="../manifest-pwa.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root {
+      --navy-dark: #07234B;
+      --navy-main: #0D448C;
+      --orange: #EA6A15;
+      --surface: #FFFFFF;
+      --muted: #52657E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(160deg, #061C3D 0%, #0C3B7C 55%, #082957 100%);
+      color: #10243E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px 28px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .hero {
+      background: linear-gradient(180deg, #092F64 0%, #0F4996 100%);
+      color: #FFFFFF;
+      padding: 24px 20px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--orange);
+    }
+    .app-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: #0F459A;
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      margin: 0 auto 12px;
+      display: block;
+      object-fit: cover;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #DBEAFE;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      margin-bottom: 4px;
+    }
+    .hero p {
+      font-size: 12.8px;
+      color: #BFDBFE;
+      font-weight: 700;
+    }
+    .body {
+      padding: 18px 18px 20px;
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(180deg, #F37820 0%, #DC5B0B 100%);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 900;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(234, 106, 21, 0.32);
+      transition: transform 0.12s ease;
+      margin-bottom: 10px;
+    }
+    .btn-primary:active, .btn-secondary:active, .btn-outline:active {
+      transform: scale(0.97);
+    }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 15px;
+      border: none;
+      background: #0B4693;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(11, 70, 147, 0.22);
+      margin-bottom: 10px;
+    }
+    .btn-outline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #0F294A;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .steps-box {
+      background: #F1F5F9;
+      border: 1px solid #DCE5F2;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+      font-size: 12.8px;
+      line-height: 1.65;
+      color: #1E3A5F;
+    }
+    .steps-box strong {
+      color: #0A3977;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13.3px;
+    }
+    .ios-box {
+      display: none;
+      background: #EFF6FF;
+      border: 1.5px solid #93C5FD;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #0F294A;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .url-pill {
+      margin-top: 14px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.2px;
+      color: #334155;
+      text-align: center;
+      direction: ltr;
+      word-break: break-all;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="hero">
+      <img class="app-icon" src="icon-192.png" alt="JADE Icon">
+      <span class="badge">✓ رابط التثبيت الرسمي الثابت والدائم</span>
+      <h1>JADE TEXTILE CAIRO</h1>
+      <p>ELECTRICAL PANELS • نظام اللوحات الكهربائية</p>
+    </div>
+
+    <div class="body">
+      <!-- iOS / iPhone Dedicated Instructions -->
+      <div id="ios-install-card" class="ios-box">
+        <strong style="display:block;color:#0A3D7A;font-size:14px;margin-bottom:4px;">📱 تثبيت التطبيق على الآيفون (iPhone / iPad):</strong>
+        1. اضغط على زر المشاركة <b>(Share ⬆️)</b> أسفل متصفح Safari.<br>
+        2. اختر <b>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</b> ثم اضغط <b>إضافة</b>؛ ستظهر أيقونة التطبيق الرسمية على هاتفك بعنوان ثابت للأبد.
+      </div>
+
+      <!-- Android Primary APK Download & Install -->
+      <a id="btn-apk-dl" class="btn-primary" href="../JADE_CAIRO_PANELS.apk" download="JADE_CAIRO_PANELS.apk">
+        <span>📦</span>
+        <span>تثبيت تطبيق الأندرويد (APK)</span>
+      </a>
+
+      <!-- Native PWA Install Button (Chrome / Edge / Samsung) -->
+      <button type="button" id="btn-pwa-install" class="btn-secondary" style="display:none;" onclick="triggerPwaInstall()">
+        <span>📲</span>
+        <span>تثبيت فوري على الشاشة الرئيسية</span>
+      </button>
+
+      <div id="android-steps" class="steps-box">
+        <strong>خطوات التثبيت السريع على الأندرويد (مرة واحدة فقط):</strong>
+        1. اضغط الزر البرتقالي أعلاه لتنزيل ملف <b>JADE_CAIRO_PANELS.apk</b> ثم اضغط <b>فتح</b>.<br>
+        2. اختر <b>تثبيت</b> (وإذا ظهرت نافذة فحص Play Protect المعتادة اضغط <b>مزيد من التفاصيل ← التثبيت على أي حال</b>).<br>
+        3. التطبيق يتصل بالسيرفر تلقائياً من أي شبكة في العالم ولا يحتاج إعادة تثبيت أبداً.
+      </div>
+
+      <a class="btn-outline" href="../">
+        <span>🚀</span>
+        <span>فتح النظام مباشرة في المتصفح</span>
+      </a>
+
+      <div class="row-2">
+        <button type="button" class="btn-outline" onclick="copyInstallUrl()">🔗 نسخ رابط التثبيت</button>
+        <button type="button" class="btn-outline" onclick="shareInstallUrl()">💬 إرسال على واتساب</button>
+      </div>
+
+      <div class="url-pill" id="perm-url-box">https://darshlasheen1992-create.github.io/jade-cairo-portal/install/</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    var PERM_URL = "https://darshlasheen1992-create.github.io/jade-cairo-portal/install/";
+    var deferredPrompt = null;
+
+    function showMsg(txt) {
+      var t = document.getElementById("toast");
+      t.textContent = txt;
+      t.style.display = "block";
+      clearTimeout(t._tm);
+      t._tm = setTimeout(function () { t.style.display = "none"; }, 3000);
+    }
+
+    // Detect iPhone / iPad
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      document.getElementById("ios-install-card").style.display = "block";
+      document.getElementById("android-steps").style.display = "none";
+      document.getElementById("btn-apk-dl").style.display = "none";
+    }
+
+    // Register permanent-scope Service Worker for PWA installability
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("../sw-pwa.js", { scope: "/jade-cairo-portal/" }).catch(function () {});
+    }
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("btn-pwa-install").style.display = "flex";
+    });
+
+    function triggerPwaInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        document.getElementById("btn-pwa-install").style.display = "none";
+      });
+    }
+
+    function copyInstallUrl() {
+      var url = PERM_URL || window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          showMsg("✓ تم نسخ رابط التثبيت الثابت");
+        });
+      } else {
+        window.prompt("انسخ رابط التثبيت الثابت:", url);
+      }
+    }
+
+    function shareInstallUrl() {
+      var url = PERM_URL || window.location.href;
+      var msg = "📲 رابط تثبيت تطبيق JADE TEXTILE CAIRO الرسمي الثابت على الهاتف:\n" + url;
+      if (navigator.share) {
+        navigator.share({ title: "تثبيت تطبيق JADE CAIRO PANELS", text: msg, url: url }).catch(function () {});
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+      }
+    }
+  </script>
+</body>
+</html>
