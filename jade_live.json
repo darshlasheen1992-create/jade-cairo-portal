@@ -2,10 +2,10 @@
   "v": "v120",
   "status": "online",
   "url": "https://angular-wincing-hunter.ngrok-free.dev",
-  "lan_https": "https://192.168.1.30:5443",
-  "lan_http": "http://192.168.1.30:5000",
+  "lan_https": "https://10.178.94.214:5443",
+  "lan_http": "http://10.178.94.214:5000",
   "provider": "ngrok-static",
   "public_tag": "635393da4278e93e",
-  "updated_at": "2026-12-22 21:47:01",
-  "ts": 1797968821
+  "updated_at": "2026-12-23 05:08:19",
+  "ts": 1797995299
 }
