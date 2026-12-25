@@ -2,337 +2,81 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0F459A">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="JADE PANELS">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A3977">
   <title>JADE TEXTILE CAIRO. ELECTRICAL PANELS.</title>
-  <link rel="icon" type="image/png" href="./icon-192.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="manifest" href="./manifest.json">
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      margin: 0;
-      min-height: 100dvh;
-      background: #F4F7FB;
+      height: 100%;
+      background: linear-gradient(160deg, #061C3D 0%, #0C3B7C 58%, #082957 100%);
+      color: #FFFFFF;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      color: #0F172A;
-    }
-    body {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-    }
-    /* Subtle silent spinner only (no splash card, no images, no portal banner on open!) */
-    #silent-loader {
-      width: 30px;
-      height: 30px;
-      border: 3px solid rgba(15, 69, 154, 0.16);
-      border-top-color: #0F459A;
-      border-radius: 50%;
-      animation: spin 0.65s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    /* Shown ONLY if server is genuinely turned OFF after all fast probes complete */
-    #offline-card {
-      display: none;
-      width: 100%;
-      max-width: 380px;
-      background: #FFFFFF;
-      border-radius: 18px;
-      padding: 20px 18px;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      border: 1px solid #E2E8F0;
     }
-    .brand {
-      direction: ltr;
+    .box {
+      padding: 28px 24px;
+      max-width: 360px;
+      width: 90%;
+    }
+    .title {
+      font-size: 18px;
       font-weight: 900;
-      color: #0F459A;
-      font-size: 15px;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-    .msg {
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 12.8px;
-      font-weight: 800;
-      line-height: 1.55;
-      background: #FFFBEB;
-      color: #92400E;
-      border: 1px solid #FDE68A;
+      letter-spacing: 0.3px;
+      line-height: 1.35;
       margin-bottom: 12px;
+      direction: ltr;
+    }
+    .sub {
+      font-size: 13.5px;
+      color: #DBEAFE;
+      font-weight: 700;
+      margin-bottom: 18px;
     }
     .btn {
-      display: block;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 11px;
-      border: none;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-      text-decoration: none;
-      background: #0F459A;
+      display: inline-block;
+      background: #EA6A15;
       color: #FFFFFF;
-      margin-top: 7px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14.5px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
-    .btn-sec {
-      background: #F1F5F9;
-      color: #0F459A;
-      border: 1px solid #CBD5E1;
-    }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div id="silent-loader" aria-label="Loading"></div>
-
-  <div id="offline-card">
-    <div class="brand">JADE TEXTILE CAIRO.<br>ELECTRICAL PANELS.</div>
-    <div class="msg">
-      ⏸️ السيرفر متوقف حالياً في Termux<br>
-      <span style="font-size:11.6px;font-weight:700;">شغّل أمر <code dir="ltr">Jade</code> أو <code dir="ltr">jade</code> وسيفتح التطبيق تلقائياً فوراً.</span>
-    </div>
-    <button type="button" class="btn" onclick="triggerManualRetry()">🔄 إعادة الاتصال الآن</button>
-    <a id="btn-lan" href="#" class="btn btn-sec hidden">📡 فتح عبر شبكة المصنع المحلية</a>
+  <div class="box">
+    <div class="title">JADE TEXTILE CAIRO.<br>ELECTRICAL PANELS.</div>
+    <div class="sub" id="jade-portal-msg">جاري فتح التطبيق...</div>
+    <a class="btn" href="https://angular-wincing-hunter.ngrok-free.dev/">فتح التطبيق الآن</a>
   </div>
-
   <script>
-  (function () {
-    "use strict";
-    var CFG = {"portal_id": "jade_cairo_3f8b196b74bbf42c98d65259", "public_tag": "635393da4278e93e", "ntfy_poll": "https://ntfy.sh/jade_cairo_3f8b196b74bbf42c98d65259/json?poll=1&since=latest", "ntfy_sse": "https://ntfy.sh/jade_cairo_3f8b196b74bbf42c98d65259/sse", "gist_api": "https://api.github.com/gists/62a4f6f6cc60ba3c1f49e28d25519233", "gist_raw": "https://gist.githubusercontent.com/darshlasheen1992-create/62a4f6f6cc60ba3c1f49e28d25519233/raw/jade_live.json", "repo_raw": "https://raw.githubusercontent.com/darshlasheen1992-create/jade-cairo-portal/main/jade_live.json", "pages_json": "https://darshlasheen1992-create.github.io/jade-cairo-portal/jade_live.json", "has_local_json": true, "seed_url": "https://bra-entry-existence-nearby.trycloudflare.com", "seed_lan_https": "https://192.168.1.30:5443", "local_self": "http://127.0.0.1:5000"};
-    var LS_LAST = "jade_portal_last_url_v120";
-    var redirected = false;
-    var testedInRound = {};
-    var sseConn = null;
-    var offlineTimer = null;
-
-    function cleanUrl(u) {
-      var s = String(u || "").trim().replace(/[/]+$/, "");
-      if (s.indexOf("https://") === 0 || s.indexOf("http://") === 0) return s;
-      return "";
-    }
-
-    function fetchTimeout(url, opts, ms) {
-      return new Promise(function (resolve, reject) {
-        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-        var t = setTimeout(function () {
-          if (ctrl) { try { ctrl.abort(); } catch (_) {} }
-          reject(new Error("timeout"));
-        }, ms || 5000);
-        var fOpts = Object.assign({ mode: "cors", credentials: "omit", cache: "no-store" }, opts || {});
-        if (ctrl) fOpts.signal = ctrl.signal;
-        fetch(url, fOpts).then(
-          function (r) { clearTimeout(t); resolve(r); },
-          function (e) { clearTimeout(t); reject(e); }
-        );
-      });
-    }
-
-    function goLiveImmediate(targetUrl) {
-      if (redirected) return;
-      var u = cleanUrl(targetUrl);
-      if (!u) return;
-      redirected = true;
-      if (offlineTimer) { clearTimeout(offlineTimer); offlineTimer = null; }
-      if (u.indexOf("127.0.0.1") === -1) {
-        try { localStorage.setItem(LS_LAST, u); } catch (_) {}
+    (function () {
+      var TARGET = "https://angular-wincing-hunter.ngrok-free.dev/";
+      var jumped = false;
+      function go() {
+        if (jumped) return;
+        jumped = true;
+        try { window.location.replace(TARGET); } catch (_) { window.location.href = TARGET; }
       }
-      window.location.replace(u + "/");
-    }
-
-    function probeImagePingV126(u, timeoutMs) {
-      return new Promise(function (resolve) {
-        var img = new Image();
-        var done = false;
-        var tm = setTimeout(function () {
-          if (!done) { done = true; resolve(false); }
-        }, timeoutMs || 4500);
-        img.onload = function () {
-          if (!done) {
-            done = true;
-            clearTimeout(tm);
-            resolve(img.naturalWidth === 2 && img.naturalHeight === 2);
-          }
-        };
-        img.onerror = function () {
-          if (!done) { done = true; clearTimeout(tm); resolve(false); }
-        };
-        img.src = u + "/api/portal-ping-v126.png?tag=" + encodeURIComponent((CFG && CFG.public_tag) || "") + "&_t=" + Date.now();
-      });
-    }
-
-    async function probeJsonPingV126(u, timeoutMs) {
-      try {
-        var r = await fetchTimeout(
-          u + "/api/portal-ping-v120?_t=" + Date.now(),
-          { headers: { "ngrok-skip-browser-warning": "1" } },
-          timeoutMs || 5000
-        );
-        if (!r || !r.ok) return false;
-        var d = await r.json();
-        if (d && d.ok) {
-          if (CFG.public_tag && d.public_tag && d.public_tag !== CFG.public_tag) return false;
-          return true;
-        }
-      } catch (_) {}
-      return false;
-    }
-
-    async function probeAndJumpIfAlive(rawCandidate, timeoutMs) {
-      if (redirected) return false;
-      var u = cleanUrl(rawCandidate);
-      if (!u || testedInRound[u]) return false;
-      testedInRound[u] = true;
-      var tms = timeoutMs || 5000;
-      var alive = await new Promise(function (resolve) {
-        var settled = false;
-        var pending = 2;
-        function onResult(ok) {
-          pending -= 1;
-          if (ok && !settled) {
-            settled = true;
-            resolve(true);
-          } else if (pending <= 0 && !settled) {
-            settled = true;
-            resolve(false);
-          }
-        }
-        probeJsonPingV126(u, tms).then(onResult, function () { onResult(false); });
-        probeImagePingV126(u, tms).then(onResult, function () { onResult(false); });
-      });
-      if (alive) {
-        goLiveImmediate(u);
-        return true;
+      // Instant 0ms jump when offline (Local-First PWA opens from Service Worker + IndexedDB!)
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        go();
+        return;
       }
-      return false;
-    }
-
-    function handleDiscoveredBeacon(b) {
-      if (!b || redirected) return;
-      if (b.lan_https) {
-        var cleanLan = cleanUrl(b.lan_https);
-        var btnLan = document.getElementById("btn-lan");
-        if (btnLan && cleanLan && cleanLan.indexOf("://192.168.") !== -1) {
-          btnLan.href = cleanLan + "/";
-          btnLan.classList.remove("hidden");
-        }
-      }
-      if (b.url) probeAndJumpIfAlive(b.url, 5500);
-      if (b.lan_https) probeAndJumpIfAlive(b.lan_https, 2600);
-    }
-
-    async function pullJsonBeacon(url, sameOrigin) {
-      if (!url || redirected) return;
-      try {
-        var r = await fetchTimeout(url + (url.indexOf("?") === -1 ? "?" : "&") + "_t=" + Date.now(), sameOrigin ? { mode: "same-origin" } : {}, 5500);
-        if (r && r.ok) {
-          var d = await r.json();
-          if (d && d.files && d.files["jade_live.json"] && d.files["jade_live.json"].content) {
-            handleDiscoveredBeacon(JSON.parse(d.files["jade_live.json"].content));
-          } else if (d && (d.url || d.lan_https)) {
-            handleDiscoveredBeacon(d);
-          }
-        }
-      } catch (_) {}
-    }
-
-    async function pullNtfyBeacon() {
-      if (!CFG.ntfy_poll || redirected) return;
-      try {
-        var r = await fetchTimeout(CFG.ntfy_poll + "&_t=" + Date.now(), {}, 5500);
-        if (!r || !r.ok) return;
-        var lines = (await r.text()).split("\n").filter(Boolean);
-        var best = null;
-        for (var i = lines.length - 1; i >= 0; i--) {
-          try {
-            var ev = JSON.parse(lines[i]);
-            if (ev && ev.event === "message" && ev.message) {
-              var p = JSON.parse(ev.message);
-              if (p && (p.url || p.lan_https)) {
-                if (!best || Number(p.ts || 0) >= Number(best.ts || 0)) best = p;
-              }
-            }
-          } catch (_) {}
-        }
-        if (best) handleDiscoveredBeacon(best);
-      } catch (_) {}
-    }
-
-    function ensureLiveSseListener() {
-      if (sseConn || typeof EventSource === "undefined" || !CFG.ntfy_sse) return;
-      try {
-        sseConn = new EventSource(CFG.ntfy_sse);
-        sseConn.onmessage = function (ev) {
-          try {
-            var outer = JSON.parse(ev.data || "{}");
-            var msg = outer && outer.message ? JSON.parse(outer.message) : outer;
-            if (msg && (msg.url || msg.lan_https)) {
-              testedInRound = {};
-              handleDiscoveredBeacon(msg);
-            }
-          } catch (_) {}
-        };
-      } catch (_) {}
-    }
-
-    function runFastParallelConnect() {
-      if (redirected) return;
-      testedInRound = {};
-
-      // 1. Instant direct probes (0ms start — server phone localhost 5ms, last live tunnel 150ms, Factory Wi-Fi 25ms!)
-      if (window.location.protocol === "file:") {
-        probeAndJumpIfAlive(CFG.local_self, 1200);
-      }
-      try {
-        var lastU = cleanUrl(localStorage.getItem(LS_LAST));
-        if (lastU) probeAndJumpIfAlive(lastU, 4200);
-      } catch (_) {}
-      if (CFG.seed_url) probeAndJumpIfAlive(CFG.seed_url, 4500);
-      if (CFG.seed_lan_https) {
-        var bL = document.getElementById("btn-lan");
-        if (bL && CFG.seed_lan_https.indexOf("://192.168.") !== -1) { bL.href = cleanUrl(CFG.seed_lan_https) + "/"; bL.classList.remove("hidden"); }
-        probeAndJumpIfAlive(CFG.seed_lan_https, 2200);
-      }
-
-      // 2. Parallel cloud beacon discovery — each triggers probeAndJumpIfAlive immediately upon resolving!
-      pullJsonBeacon(CFG.gist_api, false);
-      pullJsonBeacon(CFG.gist_raw, false);
-      pullJsonBeacon(CFG.repo_raw, false);
-      pullJsonBeacon(CFG.pages_json, false);
-      if (CFG.has_local_json) pullJsonBeacon("./jade_live.json", true);
-      pullNtfyBeacon();
-    }
-
-    window.triggerManualRetry = function () {
-      var oc = document.getElementById("offline-card");
-      var sl = document.getElementById("silent-loader");
-      if (oc) oc.style.display = "none";
-      if (sl) sl.style.display = "block";
-      runFastParallelConnect();
-      if (offlineTimer) clearTimeout(offlineTimer);
-      offlineTimer = setTimeout(showOfflineIfStillWaiting, 5200);
-    };
-
-    function showOfflineIfStillWaiting() {
-      if (redirected) return;
-      var sl = document.getElementById("silent-loader");
-      var oc = document.getElementById("offline-card");
-      if (sl) sl.style.display = "none";
-      if (oc) oc.style.display = "block";
-      ensureLiveSseListener();
-    }
-
-    runFastParallelConnect();
-    offlineTimer = setTimeout(showOfflineIfStillWaiting, 5500);
-    setInterval(function () {
-      if (!redirected) runFastParallelConnect();
-    }, 6000);
-  })();
+      // When online, probe lightweight PNG beacon (immune to CORS) and jump immediately
+      var img = new Image();
+      img.onload = go;
+      img.onerror = function () { setTimeout(go, 350); };
+      img.src = "https://angular-wincing-hunter.ngrok-free.dev/api/portal-ping-v126.png?_t=" + Date.now();
+      // Hard safety ceiling: never trap the user on a "Server Stopped" screen!
+      setTimeout(go, 950);
+    })();
   </script>
 </body>
 </html>
