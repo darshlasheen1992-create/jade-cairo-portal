@@ -6,6 +6,6 @@
   "lan_http": "http://192.168.1.30:5000",
   "provider": "ngrok-static",
   "public_tag": "635393da4278e93e",
-  "updated_at": "2026-12-25 22:05:42",
-  "ts": 1798229142
+  "updated_at": "2026-12-26 16:17:41",
+  "ts": 1798294661
 }
