@@ -1,0 +1,364 @@
+/* ============================================================================
+ * JADE_CAIRO_PANELS — v146 Native App Polish, Single-Identity Header & Scroll Unlock
+ * ============================================================================ */
+
+/* 1. PERMANENT VERTICAL SCROLL UNLOCK (Fixes jade-home-fixed-v98 freezing Panel Feeding/Details!) */
+html,
+body,
+html.jade-home-fixed-html-v98,
+body.jade-home-fixed-v98 {
+  height: auto !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 0. STRICT AUTHENTICATION SHELL GATE (v153 — Zero Main UI Leak on Login Screen!) */
+html body .hidden,
+html body [hidden],
+html body #app-shell.hidden,
+html body main.container.hidden,
+html body header.top-bar.hidden,
+html body .bottom-nav.hidden,
+html[data-jade-unauth-v153="1"] body #app-shell,
+html body[data-jade-unauth-v153="1"] #app-shell,
+html[data-jade-unauth-v153="1"] body header.top-bar,
+html body[data-jade-unauth-v153="1"] header.top-bar,
+html[data-jade-unauth-v153="1"] body main.container,
+html body[data-jade-unauth-v153="1"] main.container,
+html[data-jade-unauth-v153="1"] body nav.bottom-nav,
+html body[data-jade-unauth-v153="1"] nav.bottom-nav,
+html[data-jade-unauth-v153="1"] body .bottom-nav,
+html body[data-jade-unauth-v153="1"] .bottom-nav,
+html[data-jade-unauth-v153="1"] body #bottom-nav,
+html body[data-jade-unauth-v153="1"] #bottom-nav,
+html[data-jade-unauth-v153="1"] body #jade-smart-sync-bar-v142,
+html body[data-jade-unauth-v153="1"] #jade-smart-sync-bar-v142 {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html:not([data-jade-unauth-v153="1"]) body:not([data-jade-unauth-v153="1"]) #app-shell:not(.hidden),
+html:not([data-jade-unauth-v153="1"]) body.jade-home-fixed-v98:not([data-jade-unauth-v153="1"]) #app-shell:not(.hidden) {
+  display: block !important;
+  height: auto !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+html:not([data-jade-unauth-v153="1"]) body:not([data-jade-unauth-v153="1"]) main.container:not(.hidden),
+html:not([data-jade-unauth-v153="1"]) body.jade-home-fixed-v98:not([data-jade-unauth-v153="1"]) main.container:not(.hidden) {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html body #tab-home,
+html body.jade-home-fixed-v98 #tab-home,
+html body #view-panel-detail,
+html body #panel-hub-view,
+html body #panel-section-wrapper,
+html body #hub-sec-specs,
+html body #hub-sec-feeding,
+html body #hub-sec-breakers,
+html body #hub-sec-maint {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+html body #view-panel-detail,
+html body #panel-section-wrapper {
+  padding-bottom: 32px !important;
+}
+
+button, a, header.top-bar, nav, .bottom-nav, .pill, .tr-card, .panel-card {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, select, [contenteditable="true"], code, pre {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* 2. LOCKED SINGLE-IDENTITY NATIVE TOP BAR (60px, Zero Duplicate Account Name, Zero Clipping!) */
+html:not([data-jade-unauth-v153="1"]) body:not([data-jade-unauth-v153="1"]) #app-shell:not(.hidden) header.top-bar:not(.hidden),
+html:not([data-jade-unauth-v153="1"]) body:not([data-jade-unauth-v153="1"]) header.top-bar:not(.hidden) {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1200 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: 60px !important;
+  min-height: 60px !important;
+  max-height: 60px !important;
+  padding: 0 12px !important;
+  background: linear-gradient(135deg, #07234B 0%, #0B3B7B 55%, #0E4791 100%) !important;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.22) !important;
+  box-shadow: 0 4px 16px rgba(6, 20, 46, 0.24) !important;
+  direction: rtl !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* Hide ALL legacy direct children of header.top-bar (including .jade-topbar-right-v112 / .brand-title!) */
+html body header.top-bar > *:not(#jade-v145-hdr-shell),
+html body #app-shell header.top-bar > *:not(#jade-v145-hdr-shell),
+html body header.top-bar .brand-title,
+html body header.top-bar .jade-topbar-right-v112,
+html body header.top-bar #hdr-user-badge,
+html body header.top-bar #hdr-offline-pill,
+html body header.top-bar #hdr-notifs-anchor,
+html body header.top-bar #btn-logout,
+html body header.top-bar #jade-v142-left-controls,
+html body header.top-bar #jade-v142-right-controls {
+  display: none !important;
+  width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  pointer-events: none !important;
+}
+
+#jade-v145-hdr-shell {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  gap: 8px !important;
+  direction: rtl !important;
+  box-sizing: border-box !important;
+}
+
+/* Right cluster: Avatar (far right in RTL) + Name & Role */
+#jade-v145-user-side {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 9px !important;
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+#jade-v145-avatar-box {
+  position: relative !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #1E40AF, #0F172A) !important;
+  border: 1.8px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+#jade-v145-avatar-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: none;
+}
+
+#jade-v145-avatar-fallback {
+  color: #DBEAFE !important;
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+}
+
+#jade-v145-user-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  flex: 1 1 0% !important;
+  overflow: hidden !important;
+}
+
+#jade-v145-user-name {
+  color: #FFFFFF !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.22 !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#jade-v145-user-sub {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  line-height: 1.1 !important;
+}
+
+#jade-v145-role-pill {
+  background: rgba(255, 255, 255, 0.17) !important;
+  color: #E0F2FE !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 999px !important;
+  padding: 1.5px 8px !important;
+  font-size: 10.2px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+
+#jade-v145-net-dot {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 10.2px !important;
+  font-weight: 700 !important;
+  color: #86EFAC !important;
+  white-space: nowrap !important;
+}
+#jade-v145-net-dot.is-offline {
+  color: #FDE68A !important;
+}
+
+/* Left cluster: Sleek Sync Pill + Single Upright Bell (Always 100% inside left screen edge!) */
+#jade-v145-actions-side {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+  padding-left: 2px !important;
+}
+
+#jade-v145-sync-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: 34px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(134, 239, 172, 0.38) !important;
+  background: linear-gradient(135deg, #16A34A 0%, #15803D 100%) !important;
+  color: #FFFFFF !important;
+  font-size: 11.6px !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.28) !important;
+  white-space: nowrap !important;
+}
+#jade-v145-sync-btn:active {
+  transform: scale(0.95) !important;
+}
+
+#jade-v145-bell-slot {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  margin-left: 3px !important;
+}
+
+#jade-v145-bell-slot #jade-hdr-alerts-icons-v112 {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#jade-v145-bell-slot #jade-hdr-notifs-btn-v112,
+header.top-bar .jade-hdr-ico-btn-v112 {
+  position: relative !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1.4px solid rgba(251, 191, 36, 0.58) !important;
+  color: #FFFFFF !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  cursor: pointer !important;
+}
+
+#jade-v145-bell-slot #jade-hdr-notifs-btn-v112 svg,
+header.top-bar .jade-hdr-ico-btn-v112 svg {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  display: block !important;
+  stroke: #F8FAFC !important;
+  transform: none !important;
+}
+
+#jade-v145-bell-slot #jade-hdr-notifs-badge-v112,
+header.top-bar .jade-hdr-ico-badge-v112 {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  left: auto !important;
+  bottom: auto !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 4.5px !important;
+  border-radius: 999px !important;
+  background: #F59E0B !important;
+  color: #0F172A !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  line-height: 16px !important;
+  border: 1.5px solid #082957 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  z-index: 4 !important;
+}
+#jade-v145-bell-slot #jade-hdr-notifs-badge-v112.jade-hdr-badge-red {
+  background: #EF4444 !important;
+  color: #FFFFFF !important;
+}
+#jade-v145-bell-slot #jade-hdr-notifs-badge-v112.hidden {
+  display: none !important;
+}
+
+.tr-card:active, .panel-card:active, .btn:active {
+  transform: scale(0.985);
+  transition: transform 0.1s ease;
+}

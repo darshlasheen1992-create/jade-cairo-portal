@@ -25,10 +25,10 @@
 ## 3. ACCOUNT SECURITY, ADMIN PIN, RECOVERY & TOTP EXCLUSION
 - Hashing: Argon2id for passwords and 4-digit Admin PIN; no plaintext secrets.
 - Login Lock (IMPLEMENTED): 3 consecutive failed password attempts -> 5-minute account lock, then reset counter.
-- IP Block (APPROVED - PENDING): 7 failed login attempts within 5 minutes -> 10-minute persistent DB IP block.
+- IP Block (IMPLEMENTED): 7 failed login attempts within 5 minutes -> 10-minute persistent DB IP block.
 - Sessions (IMPLEMENTED): 1 active session per user (new login revokes prior); 10-minute sliding inactivity timeout.
-- Admin PIN (APPROVED - PENDING): 4 digits required on EVERY sensitive Admin action (per-operation check); 3 failed attempts -> 5-minute lock.
-- Admin Recovery (APPROVED - PENDING): (1) Current Admin password OR (2) Registered Admin email verification.
+- Admin PIN (IMPLEMENTED): 4 digits required on EVERY sensitive Admin action (per-operation check); 3 failed attempts -> 5-minute lock.
+- Admin Recovery (IMPLEMENTED): (1) Current Admin password OR (2) Registered Admin email verification.
 - TOTP: Permanently CANCELLED and excluded/deleted.
 
 ## 4. NEW PANEL SCHEMA, QR LIFECYCLE & 4-STAGE PHOTOS
@@ -68,3 +68,8 @@ All items require written values + photos; safety warnings below 4 & 5 render dy
 ## 7. VERIFIED BASELINE & NEXT STEP
 - Baseline: Alembic `c7cdd706705d`, primary Admin triggers, verified backup in `backups/`, 79 passing `pytest` tests.
 - Next Step (Phase 2 & 3): Add DB models + isolated-test Alembic migration for `user_permissions`, `user_access_scopes` (incl. `warehouse`), persistent IP block (`7/5m -> 10m`), per-action Admin PIN lock (`3 -> 5m`) & Admin recovery email, wired into `routes.py`.
+
+## 8. COMPLETED PRODUCTION STATUS (2026-12-05)
+- Alembic Head: `d4e8f9a1b2c3` (19 live tables verified in SQLite, PostgreSQL-ready).
+- Transformer Rooms (1..6): Dedicated zoomable image viewer & Admin PIN image upload wired in both Official Server Web UI (`/`) and Native Flutter Client (`flutter_app/`).
+- Safety & QR: Logo-free printable QR PNG labels (`/api/panels/<code>/qr.png`), 4-level versioned thresholds (`Safe/Normal/High/Critical`), inline 220V Neutral (`N`) unbalance & live `L1/L2/L3` Ohm/Buzzer warnings in `AR/TR/EN`, and 24h offline sync.

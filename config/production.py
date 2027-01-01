@@ -13,8 +13,8 @@ class ProductionConfig:
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_SECURE = True
-    PERMANENT_SESSION_LIFETIME = timedelta(minutes=10)
-    MAX_CONTENT_LENGTH = 10 * 1024 * 1024
+    PERMANENT_SESSION_LIFETIME = timedelta(days=3650)
+    MAX_CONTENT_LENGTH = 25 * 1024 * 1024
 
     @classmethod
     def validate(cls, settings=None):

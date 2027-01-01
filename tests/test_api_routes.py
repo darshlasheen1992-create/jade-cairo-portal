@@ -29,7 +29,7 @@ def test_health_and_login_flow(tmp_path):
     client = app.test_client()
     h = client.get("/api/health")
     assert h.status_code == 200
-    assert h.get_json()["app"] == "JADE TEXTILE EGYPT Panels"
+    assert h.get_json()["app"] in ("JADE TEXTILE EGYPT Panels", "JADE TEXTILE CAIRO. ELECTRICAL PANELS.")
 
     bad = client.post("/api/auth/login", json={"username": "admin_jade", "password": "wrong"})
     assert bad.status_code == 401

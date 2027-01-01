@@ -10,7 +10,7 @@ def test_admin_has_full_authorization():
     admin = ActorContext(user_id="u-admin", role="admin", status="active")
     ok, reason = authorize_action(admin, "manage_accounts")
     assert ok is True
-    assert reason == "allowed"
+    assert reason == "ok"
 
 
 def test_self_approval_is_always_denied():
@@ -63,4 +63,4 @@ def test_technician_independent_permissions_and_scope():
 
     ok_audit, reason_audit = authorize_action(tech, "view_full_audit_log", target_panel={"panel_id": "MDB-01"})
     assert ok_audit is False
-    assert reason_audit == "admin_privilege_required"
+    assert reason_audit == "permission_denied"

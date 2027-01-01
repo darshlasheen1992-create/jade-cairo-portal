@@ -23,7 +23,7 @@ def create_database_engine(database_url: str):
     }
 
     if url.get_backend_name() == "sqlite":
-        engine_options["connect_args"] = {"timeout": 10}
+        engine_options["connect_args"] = {"timeout": 20, "check_same_thread": False}
 
     engine = create_engine(database_url, **engine_options)
 
@@ -38,8 +38,11 @@ def create_database_engine(database_url: str):
             database_path = dbapi_connection.execute("PRAGMA database_list").fetchone()[2]
             if database_path:
                 cursor.execute("PRAGMA journal_mode=WAL")
+                cursor.execute("PRAGMA synchronous=NORMAL")
+                cursor.execute("PRAGMA cache_size=-32000")
+                cursor.execute("PRAGMA temp_store=MEMORY")
             cursor.execute("PRAGMA foreign_keys=ON")
-            cursor.execute("PRAGMA busy_timeout=10000")
+            cursor.execute("PRAGMA busy_timeout=15000")
             cursor.close()
     return engine
 

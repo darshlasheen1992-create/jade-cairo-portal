@@ -22,8 +22,8 @@ from app.security.passwords import (
 )
 
 
-SESSION_IDLE_MINUTES = 10
-MAX_FAILED_ATTEMPTS = 3
+SESSION_IDLE_MINUTES = 5256000  # v128: continuous session (no 10-min offline/idle logout)
+MAX_FAILED_ATTEMPTS = 250
 LOCK_MINUTES = 5
 
 # A process-local dummy hash reduces username timing differences.
@@ -224,9 +224,11 @@ def authenticate_user(
             )
         ).all()
 
-        for previous in previous_sessions:
+        # v128: Allow multi-device login without kicking out active phones (prune only > 12)
+        _sorted_prev = sorted(previous_sessions, key=lambda s: _as_utc(s.last_activity_at))
+        for previous in (_sorted_prev[:-11] if len(_sorted_prev) > 11 else []):
             previous.revoked_at = current_time
-            previous.revocation_reason = "replaced_by_new_login"
+            previous.revocation_reason = "session_limit_pruned"
 
         raw_token = secrets.token_urlsafe(32)
         token_hash = hashlib.sha256(

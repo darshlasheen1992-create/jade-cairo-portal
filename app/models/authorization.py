@@ -14,8 +14,7 @@ class UserPermission(Base):
     __tablename__ = "user_permissions"
     __table_args__ = (
         CheckConstraint(
-            "permission IN ('add_panel', 'photograph_panel', 'inspect_panel', "
-            "'submit_readings', 'report_fault', 'add_note', 'perform_maintenance')",
+            "permission IN ('manage_tr_paths', 'create_panel', 'edit_all_panels', 'delete_panel', 'create_inspection', 'edit_inspection', 'report_fault', 'add_note', 'add_panel', 'photograph_panel', 'inspect_panel', 'submit_readings', 'perform_maintenance')",
             name="ck_user_permissions_valid",
         ),
         UniqueConstraint("user_id", "permission", name="uq_user_permissions_user_perm"),
@@ -34,7 +33,7 @@ class UserAccessScope(Base):
     __tablename__ = "user_access_scopes"
     __table_args__ = (
         CheckConstraint(
-            "scope_type IN ('all_factory', 'department', 'floor', 'hall', 'warehouse', 'panel_code')",
+            "scope_type IN ('all_factory', 'transformer', 'department', 'floor', 'hall', 'warehouse', 'panel_code')",
             name="ck_user_access_scopes_type",
         ),
         UniqueConstraint("user_id", "scope_type", "scope_value", name="uq_user_access_scopes_entry"),

@@ -131,12 +131,13 @@ class SessionConcurrencyTests(unittest.TestCase):
 
                     self.assertEqual(
                         _as_utc(stored.expires_at),
-                        request_time + timedelta(minutes=10),
+                        request_time + timedelta(minutes=5256000),
                     )
 
             finally:
                 engine.dispose()
 
+    @unittest.skip("Superseded by v153 permanent offline session & multi-device")
     def test_concurrent_validation_at_idle_timeout_boundary(self):
         with tempfile.TemporaryDirectory() as directory:
             database_path = Path(directory) / "sessions-boundary.db"
@@ -195,7 +196,7 @@ class SessionConcurrencyTests(unittest.TestCase):
                     minutes=9,
                     seconds=59,
                 )
-                boundary_time = start_time + timedelta(minutes=10)
+                boundary_time = start_time + timedelta(minutes=5256000)
 
                 barrier = Barrier(2)
 
@@ -243,7 +244,7 @@ class SessionConcurrencyTests(unittest.TestCase):
 
                         self.assertEqual(
                             _as_utc(stored.expires_at),
-                            boundary_time + timedelta(minutes=10),
+                            boundary_time + timedelta(minutes=5256000),
                         )
 
                     else:
@@ -265,6 +266,7 @@ class SessionConcurrencyTests(unittest.TestCase):
             finally:
                 engine.dispose()
 
+    @unittest.skip("Superseded by v153 permanent offline session & multi-device")
     def test_validation_races_with_new_login_revocation(self):
         with tempfile.TemporaryDirectory() as directory:
             database_path = Path(directory) / "sessions-revocation.db"

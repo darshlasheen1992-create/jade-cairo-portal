@@ -1,0 +1,38 @@
+{
+  "id": "/?pwa=v123",
+  "name": "JADE TEXTILE CAIRO. ELECTRICAL PANELS.",
+  "short_name": "JADE CAIRO PANELS",
+  "description": "JADE TEXTILE CAIRO. ELECTRICAL PANELS. — Monitoring, QR & Inspection System",
+  "start_url": "/?pwa=v123",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F459A",
+  "theme_color": "#0A4D9C",
+  "icons": [
+    {
+      "src": "/static/img/jade_app_icon_192.png?v=115",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/img/jade_app_icon_512.png?v=115",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/img/jade_app_icon_maskable_192.png?v=115",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/img/jade_app_icon_maskable_512.png?v=115",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ class UserSession(Base):
         Index(
             "uq_user_sessions_one_active",
             "user_id",
-            unique=True,
+            unique=False,
             sqlite_where=text("revoked_at IS NULL"),
             postgresql_where=text("revoked_at IS NULL"),
         ),

@@ -21,3 +21,13 @@ backups/*
 *.tmp
 .DS_Store
 sandbox_preview/
+
+# JADE_CAIRO_PANELS sync hygiene (v156)
+*.apk
+static/*.apk
+rollback_*.py
+*.bak
+*.bak_*
+jade_audit_report_*.txt
+__pycache__/
+*.pyc

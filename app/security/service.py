@@ -339,3 +339,30 @@ def recover_admin_with_email_code(
         sess.revocation_reason = "admin_recovery"
     db_session.commit()
     return True, "admin_recovered_via_email"
+
+
+# === JADE_SECURITY_SERVICE_TR_SCOPE_V4 ===
+VALID_SCOPE_TYPES = frozenset(set(VALID_SCOPE_TYPES) | {"transformer"})
+_orig_load_actor_context_v4 = load_actor_context
+
+
+def load_actor_context(db_session, user_id: str):
+    ctx = _orig_load_actor_context_v4(db_session, user_id)
+    if ctx is None:
+        return None
+    from dataclasses import replace as _dc_replace
+    from sqlalchemy import select as _sa_select
+    from app.models.authorization import UserAccessScope as _UAS
+
+    tr_rows = db_session.scalars(
+        _sa_select(_UAS.scope_value).where(
+            _UAS.user_id == user_id,
+            _UAS.scope_type == "transformer",
+        )
+    ).all()
+    tr_set = frozenset(str(v).strip() for v in tr_rows if v is not None and str(v).strip())
+    if tr_set and getattr(ctx.scope, "transformers", frozenset()) != tr_set:
+        new_scope = _dc_replace(ctx.scope, transformers=tr_set)
+        ctx = _dc_replace(ctx, scope=new_scope)
+    return ctx
+

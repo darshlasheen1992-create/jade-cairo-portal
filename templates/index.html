@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+  <script src="/static/js/jade_turbo_engine_v142.js?v=v153_1798651911"></script>
+<!-- JADE_CRITICAL_PREPAINT_V123_START -->
+  <style id="jade-critical-prepaint-v123">
+    .hidden { display: none !important; }
+    html, body { margin: 0; background: #F4F7FB; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; }
+    .login-wrap { max-width: 440px; margin: 0 auto; padding: 14px; box-sizing: border-box; }
+    .jade-login-cover, .jade-official-cover {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 184px !important;
+      max-height: 184px !important;
+      overflow: hidden !important;
+      border-radius: 14px !important;
+      background: #0F459A;
+      box-sizing: border-box;
+    }
+    .jade-login-cover img, .jade-official-cover img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      max-height: 184px !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+    html[data-jade-has-token="1"] #view-login { display: none !important; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("jade_session_token");
+        if (t && t.length > 8) {
+          document.documentElement.setAttribute("data-jade-has-token", "1");
+          var chk = setInterval(function () {
+            var cur = localStorage.getItem("jade_session_token");
+            var sh = document.getElementById("app-shell");
+            if (!cur || (sh && !sh.classList.contains("hidden"))) {
+              document.documentElement.removeAttribute("data-jade-has-token");
+              clearInterval(chk);
+            }
+          }, 120);
+          setTimeout(function () {
+            document.documentElement.removeAttribute("data-jade-has-token");
+            clearInterval(chk);
+          }, 4000);
+        }
+      } catch (_) {}
+    })();
+  </script>
+<!-- JADE_CRITICAL_PREPAINT_V123_END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>JADE TEXTILE CAIRO. ELECTRICAL PANELS.</title>
+    <meta name="theme-color" content="#0A4D9C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json?v=123">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/img/jade_app_icon_192.png?v=123">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/img/jade_apple_touch_icon.png?v=123">
+  <link rel="stylesheet" href="/static/css/jade_ui.css?v=v153_1798651911">
+  <link rel="stylesheet" href="/static/css/jade_wizard.css?v=v153_1798651911">
+  <link rel="stylesheet" href="/static/css/jade_cards_edit.css?v=v153_1798651911">
+  <style id="jade-static-v118">#tab-panels #jade-round-filter-bar-v108{display:none!important;}.jade-login-cover{min-height:110px;background:linear-gradient(135deg,#0A4D9C,#0F294A);}</style>
+  <link rel="stylesheet" href="/static/css/jade_native_pro_v145.css?v=v153_1798651911">
+</head>
+<body>
+  <script id="jade-auth-prepaint-v153">
+(function(){
+  try {
+    var hasTok = false;
+    var pKeys = ["jade_token","token","auth_token","jade_auth_token","jade_session_token_v128","jade_armor_token_v153"];
+    if (localStorage.getItem("jade_auth_session_active_v153") === "1" && localStorage.getItem("jade_armor_me_v143")) { hasTok = true; }
+    for (var i = 0; i < pKeys.length; i++) {
+      var pv = (localStorage.getItem(pKeys[i]) || "").trim();
+      if (pv && pv !== "null" && pv !== "undefined" && pv.length > 10 && pv.charAt(0) !== "{") { hasTok = true; break; }
+    }
+    if (!hasTok) {
+      for (var j = 0; j < localStorage.length; j++) {
+        var k = localStorage.key(j) || "";
+        if (/token|session|auth/i.test(k) && !/notified|toast|fp|sig|me/i.test(k)) {
+          var v = (localStorage.getItem(k) || "").trim();
+          if (v && v !== "null" && v !== "undefined" && v.length > 12) { hasTok = true; break; }
+        }
+      }
+    }
+    if (!hasTok) {
+      document.documentElement.setAttribute("data-jade-unauth-v153", "1");
+      if (document.body) document.body.setAttribute("data-jade-unauth-v153", "1");
+    }
+  } catch (_) {}
+})();
+</script>
+  <div id="toast" class="toast hidden"></div>
+  </div>
+
+
+  <!-- LOGIN VIEW (V156 EXACT DESIGN) -->
+  <style id="jade-v156-exact-auth-css">
+    /* In-app loading splash matching Picture 1 */
+    #jade-v156-boot-splash {
+      position: fixed; inset: 0; z-index: 2147483640;
+      background: #0547A6 url("/static/img/jade_splash_v156.webp") center center / cover no-repeat;
+      transition: opacity 0.28s ease;
+    }
+    #jade-v156-boot-splash.jade-splash-hide {
+      opacity: 0; pointer-events: none;
+    }
+    /* Full-screen Login View matching Picture 2 strictly without extra text */
+    #view-login.login-wrap {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100dvh !important;
+      min-height: 100vh !important;
+      margin: 0 !important;
+      padding: 16px 18px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+      background: #0756C3 url("/static/img/jade_login_bg_v156.webp") center top / cover no-repeat !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      align-items: center !important;
+      overflow-y: auto !important;
+      z-index: 900 !important;
+    }
+    #view-login.hidden,
+    html[data-jade-has-token="1"]:not([data-jade-unauth-v153="1"]) #view-login {
+      display: none !important;
+    }
+    #view-login .v156-glass-card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(214, 230, 247, 0.78) !important;
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+      border-radius: 22px !important;
+      padding: 18px 18px 20px !important;
+      box-shadow: 0 14px 36px rgba(3, 35, 92, 0.34) !important;
+      direction: rtl;
+    }
+    #view-login .v156-field-group {
+      margin-bottom: 12px;
+    }
+    #view-login .v156-label {
+      display: block;
+      text-align: right;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0B2545 !important;
+      margin-bottom: 6px;
+      padding-right: 2px;
+    }
+    #view-login .v156-inp-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(232, 241, 252, 0.76) !important;
+      border: 1.4px solid rgba(255, 255, 255, 0.85) !important;
+      border-radius: 14px !important;
+      height: 50px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    #view-login .v156-inp-wrap:focus-within {
+      background: rgba(245, 250, 255, 0.94) !important;
+      border-color: #0D5BD9 !important;
+    }
+    #view-login .v156-inp {
+      width: 100%;
+      height: 100%;
+      border: none !important;
+      outline: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 42px 0 42px !important;
+      font-size: 15px !important;
+      font-weight: 700;
+      color: #0B2545 !important;
+      text-align: right;
+      direction: rtl;
+    }
+    #view-login .v156-inp::placeholder {
+      color: #5C7089 !important;
+      font-weight: 600;
+      opacity: 1;
+    }
+    #view-login .v156-icon-right {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #4A5E78;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    #view-login .v156-eye-btn {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent !important;
+      border: none !important;
+      padding: 6px;
+      color: #4A5E78;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #view-login .v156-forgot-row {
+      display: flex;
+      justify-content: flex-start;
+      margin: 4px 2px 14px;
+    }
+    #view-login .v156-forgot-link {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+      color: #0E3A75 !important;
+      cursor: pointer;
+    }
+    #view-login #btn-login.v156-submit-btn {
+      width: 100% !important;
+      height: 50px !important;
+      border-radius: 14px !important;
+      border: none !important;
+      background: linear-gradient(180deg, #0E63D8 0%, #084EB5 100%) !important;
+      color: #FFFFFF !important;
+      font-size: 17px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.2px;
+      box-shadow: 0 8px 20px rgba(8, 78, 181, 0.35) !important;
+      margin: 0 !important;
+      cursor: pointer;
+    }
+    
+    /* Hide duplicate injected recovery button from jade_pwa_admin.js */
+    #view-login .v156-glass-card > :not(#form-login),
+    #view-login [id*="forgot"]:not(#v156-forgot-trigger),
+    #view-login [id*="recovery"]:not(#v156-forgot-trigger),
+    #view-login button[data-i18n="login_forgot_btn"] {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+
+    #view-login #wrap-admin-recovery-hidden,
+    #view-login #btn-forgot-pw-v125,
+    #view-login .jade-forgot-injected {
+      display: none !important;
+    }
+  </style>
+
+  <div id="jade-v156-boot-splash" aria-hidden="true"></div>
+  <script>
+    (function(){
+      function hideBootSplash(){
+        var el = document.getElementById("jade-v156-boot-splash");
+        if (!el || el.dataset.done) return;
+        el.dataset.done = "1";
+        el.classList.add("jade-splash-hide");
+        setTimeout(function(){ if (el && el.parentNode) el.parentNode.removeChild(el); }, 320);
+      }
+      window.addEventListener("DOMContentLoaded", function(){ setTimeout(hideBootSplash, 380); });
+      window.addEventListener("load", function(){ setTimeout(hideBootSplash, 180); });
+      setTimeout(hideBootSplash, 1100);
+      window.__toggleJadePwV156 = function(){
+        var inp = document.getElementById("inp-password");
+        if (!inp) return;
+        inp.type = (inp.type === "password") ? "text" : "password";
+      };
+      window.__triggerJadeForgotV156 = function(){
+        var inj = document.querySelector("#modal-forgot-pw, #modal-pw-reset-req");
+        var oldBtn = document.getElementById("btn-admin-recovery");
+        var dynBtns = Array.from(document.querySelectorAll("button, a")).filter(function(b){
+          return b.id !== "v156-forgot-trigger" && /نسيت كلمة|استعادة عبر الإيميل|recovery/i.test(b.textContent || "");
+        });
+        if (dynBtns.length > 0) { dynBtns[0].click(); return; }
+        if (typeof window.openForgotPwModal === "function") { window.openForgotPwModal(); return; }
+        if (typeof window.openModal === "function") { window.openModal(inj ? inj.id : "modal-recovery"); return; }
+        if (oldBtn) oldBtn.click();
+      };
+    })();
+  </script>
+
+  <section id="view-login" class="login-wrap">
+    <div id="login-lang-switch" style="display:none !important;"></div>
+    <p id="lbl-brand-sub" style="display:none !important;"></p>
+    <div class="v156-glass-card">
+      <form id="form-login" onsubmit="handleLogin(event)">
+        <div class="v156-field-group">
+          <label id="lbl-username" class="v156-label" for="inp-username">اسم الحساب</label>
+          <div class="v156-inp-wrap">
+            <span class="v156-icon-right">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input id="inp-username" class="inp v156-inp" type="text" autocomplete="username" placeholder="أدخل اسم الحساب" required>
+          </div>
+        </div>
+        <div class="v156-field-group" style="margin-bottom:8px;">
+          <label id="lbl-password" class="v156-label" for="inp-password">كلمة السر</label>
+          <div class="v156-inp-wrap">
+            <span class="v156-icon-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input id="inp-password" class="inp v156-inp" type="password" autocomplete="current-password" placeholder="أدخل كلمة السر" required>
+            <button type="button" class="v156-eye-btn" onclick="window.__toggleJadePwV156()" tabindex="-1" aria-label="toggle password">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="v156-forgot-row">
+          <button type="button" id="v156-forgot-trigger" class="v156-forgot-link" onclick="window.__triggerJadeForgotV156()">نسيت كلمة السر؟</button>
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-blue btn-block v156-submit-btn">تسجيل الدخول</button>
+      </form>
+      <div id="wrap-admin-recovery-hidden" style="display:none !important;"><button type="button" onclick="openModal('modal-recovery')" id="btn-admin-recovery"></button></div>
+    </div>
+  </section>
+
+  <!-- MANDATORY PASSWORD CHANGE GATE -->
+  <section id="view-force-pw" class="login-wrap hidden">
+    <div class="card">
+      <h2 id="lbl-force-pw-title" style="font-size:17px; color:var(--jade-orange); margin-bottom:12px;"></h2>
+      <form onsubmit="handleForcePasswordChange(event)">
+        <div class="form-group">
+          <label id="lbl-cur-pw"></label>
+          <input id="inp-force-cur-pw" class="inp" type="password" required>
+        </div>
+        <div class="form-group">
+          <label id="lbl-new-pw"></label>
+          <input id="inp-force-new-pw" class="inp" type="password" minlength="8" required>
+        </div>
+        <label class="check-chip" style="margin-bottom:10px;cursor:pointer;"><input type="checkbox" id="chk-show-force-pw" onchange="toggleForcePwVisibility(this.checked)"> <span id="lbl-show-pw">Show Password</span></label>
+        <button type="submit" id="btn-save-pw" class="btn btn-green btn-block"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED APPLICATION SHELL -->
+  <div id="app-shell" class="hidden">
+    <header class="top-bar">
+      <div>
+        <div class="brand-title" dir="ltr" data-jade-no-i18n="1" style="line-height:1.16;font-size:13.4px;font-weight:900;letter-spacing:0.25px;"><span style="display:block;">JADE TEXTILE CAIRO.</span><span style="display:block;font-size:11.9px;opacity:0.95;">ELECTRICAL PANELS.</span></div>
+        <div class="brand-sub" id="hdr-user-badge" style="display:none !important;"></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="hdr-offline-pill" class="pill pill-online" style="border:none;cursor:pointer;font-weight:700;" onclick="if(window.JadeOfflineQueue&&window.JadeOfflineQueue.triggerManualSmartSync){window.JadeOfflineQueue.triggerManualSmartSync();}else if(window.jadeSyncAllChangesV128){window.jadeSyncAllChangesV128({force:true});}">مزامنة</button><span id="hdr-notifs-anchor" style="display:inline-flex;align-items:center;"></span>
+        <button type="button" class="btn btn-orange" style="padding:6px 11px; font-size:12px;" onclick="handleLogout()" id="btn-logout"></button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="urgent-faults-bar" class="urgent-alert-bar hidden">
+        <span id="urgent-faults-text"></span>
+        <button type="button" class="btn btn-red" style="padding:5px 10px; font-size:11.5px;" onclick="switchTab('settings')">Admin</button>
+      </div>
+
+      <!-- TAB 1: HOME DASHBOARD -->
+      <section id="tab-home">
+        <div id="jade-official-cover-banner" class="jade-official-cover">
+          <img src="/static/img/jade_cover_banner.jpg?v=123" alt="JADE TEXTILE Electrical panels - Jade Cairo" decoding="async" fetchpriority="high" onerror="if(!this.dataset.r){this.dataset.r=1;var s=this;setTimeout(function(){s.src='/static/img/jade_cover_banner.jpg?v=123'+Date.now();},600);}" width="800" height="368" style="width:100%;max-width:100%;height:184px;max-height:184px;object-fit:cover;display:block;border-radius:14px;">
+        </div>
+        <div class="hero-banner hidden" style="display:none !important;" hidden aria-hidden="true">
+          <div class="hero-text">
+            <h2 id="lbl-hero-title"></h2>
+            <p id="lbl-hero-sub"></p>
+          </div>
+          <button type="button" class="btn btn-orange" onclick="switchTab('qr')" id="btn-hero-qr"></button>
+        </div>
+
+        <!-- PROMINENT ADMIN ACCOUNT CREATION CARD RIGHT ON HOME SCREEN -->
+        <div id="home-admin-accounts-card" class="card hidden" style="display:none !important;" hidden aria-hidden="true">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <h3 id="lbl-home-acc-title" style="font-size:15.5px; color:var(--jade-blue); font-weight:900;"></h3>
+              <p id="lbl-home-acc-sub" style="font-size:12px; color:var(--jade-muted); margin-top:3px;"></p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-green" onclick="openCreateUserModal()" id="btn-home-create-acc"></button>
+              <button type="button" class="btn btn-outline" onclick="switchTab('settings')" id="btn-home-manage-acc"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-power-shortcuts-grid" class="grid-2 hidden" style="display:none !important;" hidden aria-hidden="true">
+          <div class="card shortcut-card" onclick="openFilteredPanels('ups')">
+            <div class="icon-box" style="color:#EAB308;">&#9889;</div>
+            <h3 id="lbl-ups-title"></h3>
+            <p id="lbl-ups-sub"></p>
+          </div>
+          <div class="card shortcut-card" onclick="openFilteredPanels('generator')">
+            <div class="icon-box">&#9881;</div>
+            <h3 id="lbl-gen-title"></h3>
+            <p id="lbl-gen-sub"></p>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h3 id="lbl-tr-rooms-title"></h3>
+          <span class="sync-ok" id="lbl-synced"></span>
+        </div>
+
+        <!-- 6 TRANSFORMER ROOM IMAGE CARDS -->
+        <div class="grid-3" id="tr-cards-grid"></div>
+
+        <div class="card pending-banner">
+          <div>
+            <h4 id="lbl-pending-title"></h4>
+            <p><span id="pending-total-num">0</span> <span id="lbl-pending-sub"></span></p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="handlePendingBannerClick()" id="btn-view-panels"></button>
+        </div>
+      </section>
+
+      <!-- TAB 2: QR SCANNER & LOOKUP -->
+      <section id="tab-qr" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom:10px;" id="lbl-qr-head">QR</h3>
+          <video id="qr-video" class="hidden" style="width:100%; max-height:260px; background:#000; border-radius:12px; margin-bottom:10px;" playsinline></video>
+          <div class="row-2" style="margin-bottom:12px;">
+            <button type="button" class="btn btn-blue" onclick="startQrCamera()">&#128249; كاميرا مباشرة</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('inp-qr-image-file').click()">&#128247; مسح من صورة / كاميرا</button>
+            <button type="button" class="btn btn-outline" onclick="stopQrCamera()">إيقاف</button>
+            <input id="inp-qr-image-file" type="file" accept="image/*" capture="environment" class="hidden" onchange="scanQrFromImageFile(this)">
+          </div>
+          <div class="form-group">
+            <input id="inp-qr-lookup" class="inp" type="text" placeholder="JADE-QR:JADE-WEAV-G-DP04">
+          </div>
+          <button type="button" class="btn btn-orange btn-block" onclick="lookupPanelByQrInput()">فتح اللوحة</button>
+          <div id="qr-quick-list" style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PANELS DIRECTORY -->
+      <section id="tab-panels" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <input id="inp-panel-search" class="inp" type="search" placeholder="Search code / dept / hall..." oninput="renderPanelsDirectory()">
+          <button type="button" id="btn-add-panel" class="btn btn-orange hidden" onclick="openAddPanelModal()"></button>
+        </div>
+        <div class="subtabs" id="tr-network-filter-bar">
+          <button type="button" class="subtab active" onclick="setTrNetworkFilter('all', this)">All TR</button>
+          <button type="button" class="subtab" onclick="setTrNetworkFilter('1', this)">TR-1</button>
+          <button type="button" class="subtab" onclick="setTrNetworkFilter('2', this)">TR-2</button>
+          <button type="button" class="subtab" onclick="setTrNetworkFilter('3', this)">TR-3</button>
+          <button type="button" class="subtab" onclick="setTrNetworkFilter('4', this)">TR-4</button>
+          <button type="button" class="subtab" onclick="setTrNetworkFilter('5', this)">TR-5</button>
+          <button type="button" class="subtab" onclick="setTrNetworkFilter('6', this)">TR-6</button>
+          <button type="button" class="subtab" onclick="setTrNetworkFilter('standalone', this)">Gen/Standalone</button>
+        </div>
+        <div class="subtabs" id="type-filter-bar">
+          <button type="button" class="subtab active" onclick="setPanelTypeFilter('all', this)">All</button>
+          <button type="button" class="subtab" onclick="setPanelTypeFilter('main', this)">Main</button>
+          <button type="button" class="subtab" onclick="setPanelTypeFilter('sub', this)">Sub</button>
+          <button type="button" class="subtab" onclick="setPanelTypeFilter('distribution', this)">Dist</button>
+          <button type="button" class="subtab" onclick="setPanelTypeFilter('generator', this)">Generator</button>
+          <button type="button" class="subtab" onclick="setPanelTypeFilter('ups', this)">UPS</button>
+        </div>
+        <div id="panels-directory-list"></div>
+      </section>
+
+      <!-- PANEL DETAIL & 6-POINT WORKSPACE -->
+      <section id="view-panel-detail" class="hidden">
+        <!-- PRIMARY 4-CARD HUB LANDING SCREEN (EXACT MATCH TO REFERENCE IMAGE) -->
+        <div id="panel-hub-view">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button type="button" class="btn btn-outline" style="padding:7px 13px;" onclick="closePanelDetail()" id="btn-back-panels">&larr;</button>
+            <div style="display:flex; gap:6px;">
+              
+            <button type="button" class="btn btn-blue" style="padding:7px 12px; font-size:12px;" onclick="window.openPanelPdfReport && window.openPanelPdfReport()" id="btn-export-panel-pdf">📄 تقرير PDF</button>
+              <button type="button" class="btn btn-orange hidden" style="padding:7px 12px; font-size:12px;" onclick="openEditPanelInfoModal()" id="btn-top-edit-panel"></button>
+            </div>
+          </div>
+
+          <div class="panel-hub-shell">
+            <div class="panel-hub-banner">
+              <div class="panel-hub-brand hidden" style="display:none !important;" aria-hidden="true"></div>
+              <div class="panel-hub-heading" id="hub-panel-heading" style="text-align:center; font-size:clamp(20px,5.4vw,26px); font-weight:800; color:#FFFFFF; line-height:1.35; margin-bottom:8px;"></div>
+              <div class="panel-hub-subname" id="hub-panel-subname" style="text-align:center; font-size:14.5px; font-weight:800; color:#FFFFFF; opacity:1; margin-top:4px; margin-bottom:2px;"></div>
+            </div>
+
+            <div class="panel-hub-grid">
+              <!-- CARD 1 (TOP-RIGHT IN RTL): TECHNICAL SPECS & INSPECTION -->
+              <div class="panel-hub-tile" onclick="openPanelHubSection('specs')">
+                <div class="panel-hub-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0D6EFD" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <h3 id="hub-t1-title"></h3>
+                <p id="hub-t1-sub"></p>
+              </div>
+
+              <!-- CARD 2 (TOP-LEFT IN RTL): FEEDING & INTERCONNECTION -->
+              <div class="panel-hub-tile" onclick="openPanelHubSection('feeding')">
+                <div class="panel-hub-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0D6EFD" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                </div>
+                <h3 id="hub-t2-title"></h3>
+                <p id="hub-t2-sub"></p>
+              </div>
+
+              <!-- CARD 3 (BOTTOM-RIGHT IN RTL): PANEL CIRCUIT BREAKERS -->
+              <div class="panel-hub-tile" onclick="openPanelHubSection('breakers')">
+                <div class="panel-hub-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0D6EFD" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M11 9h4a2 2 0 0 0 2-2V3"/><circle cx="9" cy="9" r="2"/><path d="M7 21v-4a2 2 0 0 1 2-2h4"/><circle cx="15" cy="15" r="2"/></svg>
+                </div>
+                <h3 id="hub-t3-title"></h3>
+                <p id="hub-t3-sub"></p>
+              </div>
+
+              <!-- CARD 4 (BOTTOM-LEFT IN RTL): MAINTENANCE, PHOTOS & REPORTS -->
+              <div class="panel-hub-tile" onclick="openPanelHubSection('maint')">
+                <div class="panel-hub-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0D6EFD" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h3 id="hub-t4-title"></h3>
+                <p id="hub-t4-sub"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEDICATED SUB-SCREENS FOR EACH OF THE 4 CARDS -->
+        <div id="panel-section-wrapper" class="hidden">
+          <div class="hub-sec-bar">
+            <button type="button" class="btn btn-blue" style="padding:8px 14px;" onclick="backToPanelHub()" id="btn-back-to-hub"></button>
+            <span class="pill pill-normal" id="det-type-pill"></span>
+          </div>
+          <div class="card" style="padding:12px 14px; margin-bottom:12px;">
+            <strong id="det-panel-name" style="color:var(--jade-blue); font-size:15px;"></strong>
+            <p id="det-panel-meta" style="font-size:12px; color:var(--jade-muted); margin-top:3px;"></p>
+          </div>
+
+          <!-- SECTION 1: TECHNICAL SPECS & 6-POINT INSPECTION -->
+          <div id="hub-sec-specs" class="hidden">
+            <div id="panel-specs-box"></div>
+            <form id="subview-insp" class="card" onsubmit="submitSixPointInspection(event)">
+              <h3 style="font-size:15px; color:var(--jade-blue); margin-bottom:10px;" id="subtab-insp"></h3>
+              <div class="form-group">
+                <label>1. Breaker Temp (&deg;C)</label>
+                <input id="insp-temp" class="inp" type="number" step="0.1" placeholder="42.5" required>
+              </div>
+              <div class="form-group">
+                <label>2. Phase Currents L1 / L2 / L3 (A~)</label>
+                <div class="row-3">
+                  <input id="insp-ia" class="inp" type="number" step="0.1" placeholder="L1 A~">
+                  <input id="insp-ib" class="inp" type="number" step="0.1" placeholder="L2 A~">
+                  <input id="insp-ic" class="inp" type="number" step="0.1" placeholder="L3 A~">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>3. Line Voltage 380V~ (L1-L2 / L1-L3 / L3-L2)</label>
+                <div class="row-3">
+                  <input id="insp-v12" class="inp" type="number" step="0.1" placeholder="L1-L2">
+                  <input id="insp-v13" class="inp" type="number" step="0.1" placeholder="L1-L3">
+                  <input id="insp-v32" class="inp" type="number" step="0.1" placeholder="L3-L2">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>4. Phase Voltage 220V~ (L1-N / L2-N / L3-N)</label>
+                <div class="row-3">
+                  <input id="insp-v1n" class="inp" type="number" step="0.1" placeholder="L1-N" oninput="checkLiveNeutralWarning()">
+                  <input id="insp-v2n" class="inp" type="number" step="0.1" placeholder="L2-N" oninput="checkLiveNeutralWarning()">
+                  <input id="insp-v3n" class="inp" type="number" step="0.1" placeholder="L3-N" oninput="checkLiveNeutralWarning()">
+                </div>
+                <div id="live-neutral-warning" class="safety-banner safety-crit hidden"></div>
+              </div>
+              <div class="form-group">
+                <label>5. Earthing PE AC Voltage (~) [L-E &amp; N-E]</label>
+                <div class="row-2">
+                  <input id="insp-vle" class="inp" type="number" step="0.1" placeholder="L-E (V~)">
+                  <input id="insp-vne" class="inp" type="number" step="0.1" placeholder="N-E (V~)">
+                </div>
+                <div id="live-earthing-warning" class="safety-banner safety-crit"></div>
+              </div>
+              <div class="form-group">
+                <label>6. Bolt Tightness Check</label>
+                <div class="checks-row">
+                  <label class="check-chip"><input type="checkbox" id="chk-b-l1" checked> L1</label>
+                  <label class="check-chip"><input type="checkbox" id="chk-b-l2" checked> L2</label>
+                  <label class="check-chip"><input type="checkbox" id="chk-b-l3" checked> L3</label>
+                  <label class="check-chip"><input type="checkbox" id="chk-b-n" checked> N</label>
+                  <label class="check-chip"><input type="checkbox" id="chk-b-pe" checked> PE</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Photo Evidence</label>
+                <input id="insp-photo-file" class="inp" type="file" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label>Technician Notes</label>
+                <textarea id="insp-notes" class="inp" rows="2"></textarea>
+              </div>
+              <button type="submit" class="btn btn-blue btn-block" id="btn-submit-insp"></button>
+            </form>
+            <div id="panel-insp-history-box"></div>
+          </div>
+
+          <!-- SECTION 2: FEEDING & INTERCONNECTION -->
+          <div id="hub-sec-feeding" class="hidden">
+            <div id="panel-feeding-box"></div>
+          </div>
+
+          <!-- SECTION 3: PANEL CIRCUIT BREAKERS -->
+          <div id="hub-sec-breakers" class="hidden">
+            <div id="panel-breakers-box"></div>
+          </div>
+
+          <!-- SECTION 4: MAINTENANCE, PHOTOS & REPORTS -->
+          <div id="hub-sec-maint" class="hidden">
+            <div id="panel-maint-overview-box"></div>
+
+            <div class="subtabs" id="maint-action-tabs">
+              <button type="button" class="subtab active" onclick="showMaintForm('pm', this)" id="subtab-pm"></button>
+              <button type="button" class="subtab" onclick="showMaintForm('fault', this)" id="subtab-fault"></button>
+              <button type="button" class="subtab" onclick="showMaintForm('cr', this)" id="subtab-cr"></button>
+            </div>
+
+            <form id="subview-pm" class="card" onsubmit="submitMaintenanceForm(event)">
+              <div class="form-group">
+                <label>Schedule</label>
+                <select id="pm-schedule" class="inp">
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+              <div class="row-3 form-group">
+                <input id="pm-temp" class="inp" type="number" step="0.1" placeholder="Temp C" required>
+                <input id="pm-vle" class="inp" type="number" step="0.1" placeholder="L-E (V~)">
+                <input id="pm-vne" class="inp" type="number" step="0.1" placeholder="N-E (V~)">
+              </div>
+              <div class="safety-banner safety-crit" id="pm-earthing-warning"></div>
+              <div class="form-group">
+                <input id="pm-photo-file" class="inp" type="file" accept="image/*">
+              </div>
+              <div class="form-group">
+                <textarea id="pm-notes" class="inp" rows="2" placeholder="Maintenance notes..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-green btn-block">Submit Maintenance</button>
+            </form>
+
+            <form id="subview-fault" class="card hidden" onsubmit="submitFaultForm(event)">
+              <div class="form-group">
+                <label>Fault Title</label>
+                <input id="flt-title" class="inp" type="text" required>
+              </div>
+              <div class="form-group">
+                <label>Severity</label>
+                <select id="flt-severity" class="inp">
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="normal">Normal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <textarea id="flt-desc" class="inp" rows="3" required></textarea>
+              </div>
+              <div class="form-group">
+                <input id="flt-photo-file" class="inp" type="file" accept="image/*">
+              </div>
+              <button type="submit" class="btn btn-red btn-block">Report Fault</button>
+            </form>
+
+            <form id="subview-cr" class="card hidden" onsubmit="submitChangeRequestForm(event)">
+              <div class="form-group">
+                <label>Approved Inspection Record</label>
+                <select id="cr-record-id" class="inp" required></select>
+              </div>
+              <div class="form-group">
+                <label>Reason for Change Request</label>
+                <input id="cr-reason" class="inp" type="text" required>
+              </div>
+              <div class="form-group">
+                <label>Corrected Maintenance Notes</label>
+                <textarea id="cr-new-notes" class="inp" rows="2" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-orange btn-block">Submit Change Request</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS & ADMIN CONTROL CENTER -->
+      <section id="tab-settings" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Language / Dil / AR</strong>
+            <div class="lang-switch" id="settings-lang-switch">
+              <button type="button" class="lang-btn" onclick="setLang('ar')">AR</button>
+              <button type="button" class="lang-btn" onclick="setLang('tr')">TR</button>
+              <button type="button" class="lang-btn" onclick="setLang('en')">EN</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span id="offline-queue-info" style="font-size:12.5px; color:var(--jade-muted);">Offline Queue: 0</span>
+            <button type="button" class="btn btn-outline" onclick="syncOfflineQueueNow()">مزامنة</button>
+          </div>
+        </div>
+
+        <!-- ADMIN ONLY WORKSPACE -->
+        <div id="admin-workspace" class="hidden">
+          <!-- ACCOUNT MANAGEMENT AT TOP OF SETTINGS -->
+          <div class="card" style="border:2px solid var(--jade-blue);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+              <h3 id="lbl-set-acc-title" style="color:var(--jade-blue); font-size:16px;"></h3>
+              <button type="button" class="btn btn-green" onclick="openCreateUserModal()" id="btn-set-create-acc"></button>
+            </div>
+            <div id="admin-users-list"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px; color:var(--jade-orange);">Pending Approvals (PIN Required)</h3>
+            <div id="admin-pending-list"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px; color:var(--jade-blue);">Admin PIN &amp; Recovery Email</h3>
+            <div class="row-3 form-group">
+              <input id="adm-cur-pw" class="inp" type="password" placeholder="Admin Password">
+              <input id="adm-new-pin" class="inp" type="password" inputmode="numeric" maxlength="4" placeholder="New 4-Digit PIN">
+              <button type="button" class="btn btn-blue" onclick="saveAdminPinSetup()">Save PIN</button>
+            </div>
+            <div class="row-2">
+              <input id="adm-rec-email" class="inp" type="email" placeholder="recovery@jadetextile.com">
+              <button type="button" class="btn btn-outline" onclick="saveAdminRecoveryEmail()">Set Email (PIN)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px; color:var(--jade-blue);">4-Level Thresholds &amp; Monthly Report</h3>
+            <div class="row-3 form-group">
+              <select id="th-metric" class="inp">
+                <option value="breaker_temp_c">Breaker Temp (C)</option>
+                <option value="phase_current_a">Phase Current (A~)</option>
+                <option value="line_voltage_380v">Line 380V~</option>
+                <option value="phase_voltage_220v">Phase 220V~</option>
+                <option value="earthing_l_e_v">Earthing L-E V~</option>
+                <option value="earthing_n_e_v">Earthing N-E V~</option>
+              </select>
+              <input id="th-safe-max" class="inp" type="number" step="0.1" placeholder="Safe Max">
+              <input id="th-high-max" class="inp" type="number" step="0.1" placeholder="Critical Above">
+            </div>
+            <button type="button" class="btn btn-outline btn-block" onclick="adminUpdateThreshold()">Save New Threshold Version (PIN)</button>
+            <pre id="admin-monthly-box" style="margin-top:10px; font-size:11.5px; background:#F8FAFC; padding:10px; border-radius:10px; overflow-x:auto;"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" id="nav-btn-home" onclick="switchTab('home')">
+        <span class="nav-icon">&#127968;</span><span id="lbl-nav-home"></span>
+      </button>
+      <button type="button" class="nav-item" id="nav-btn-qr" onclick="switchTab('qr')">
+        <span class="nav-icon">&#128247;</span><span id="lbl-nav-qr"></span>
+      </button>
+      <button type="button" class="nav-item" id="nav-btn-panels" onclick="switchTab('panels')">
+        <span class="nav-icon">&#128203;</span><span id="lbl-nav-panels"></span>
+      </button>
+      <button type="button" class="nav-item" id="nav-btn-settings" onclick="switchTab('settings')">
+        <span class="nav-icon">&#9881;</span><span id="lbl-nav-settings"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- CREATE / EDIT ACCOUNT MODAL (FULL 7 PERMISSIONS & 6 SCOPES + INLINE PIN) -->
+  <div id="modal-user-editor" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="ue-modal-title" style="color:var(--jade-blue);"></h3>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;" onclick="closeModal('modal-user-editor')">X</button>
+      </div>
+      <form id="form-user-editor" onsubmit="submitUserEditorForm(event)">
+        <input type="hidden" id="ue-edit-id" value="">
+        <div id="ue-create-only-fields">
+          <div class="row-2 form-group">
+            <div>
+              <label id="lbl-ue-username"></label>
+              <input id="ue-username" class="inp" type="text" placeholder="tech_ahmed">
+            </div>
+            <div>
+              <label id="lbl-ue-role"></label>
+              <select id="ue-role" class="inp" onchange="toggleUserEditorRoleFields()">
+                <option value="technician" id="opt-role-tech"></option>
+                <option value="visitor" id="opt-role-vis"></option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label id="lbl-ue-temp-pw"></label>
+            <input id="ue-temp-pw" class="inp" type="text" placeholder="Jade#2026!">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="lbl-ue-disp"></label>
+          <input id="ue-disp" class="inp" type="text" required>
+        </div>
+
+        <div id="ue-perms-box" class="form-group" style="background:#F8FAFC; padding:12px; border-radius:12px; border:1px solid var(--jade-border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <label id="lbl-ue-perms" style="margin:0;"></label>
+            <button type="button" class="btn btn-outline" style="padding:3px 8px; font-size:11px;" onclick="selectAllTechPerms()">All</button>
+          </div>
+          <div class="checks-row" id="ue-perms-checks"></div>
+        </div>
+        <div id="ue-visitor-note" class="safety-banner hidden"></div>
+
+        <div class="form-group" style="background:#F8FAFC; padding:12px; border-radius:12px; border:1px solid var(--jade-border);">
+          <label id="lbl-ue-scope"></label>
+          <div class="row-2" style="margin-top:6px;">
+            <select id="ue-scope-type" class="inp" onchange="toggleScopeValueInput()">
+              <option value="all_factory" id="opt-sc-all"></option>
+              <option value="department" id="opt-sc-dept"></option>
+              <option value="floor" id="opt-sc-floor"></option>
+              <option value="hall" id="opt-sc-hall"></option>
+              <option value="warehouse" id="opt-sc-wh"></option>
+              <option value="panel_code" id="opt-sc-panel"></option>
+            </select>
+            <input id="ue-scope-val" class="inp hidden" type="text" placeholder="Spinning / Hall-1 / JADE-...">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="lbl-ue-pin" style="color:var(--jade-orange);"></label>
+          <input id="ue-admin-pin" class="inp" type="password" inputmode="numeric" maxlength="4" placeholder="1234" required>
+        </div>
+
+        <button type="submit" class="btn btn-green btn-block" id="btn-ue-submit"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CREATED CREDENTIALS DISPLAY MODAL -->
+  <div id="modal-creds-result" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:440px; text-align:center;">
+      <h3 style="color:var(--jade-safe); margin-bottom:10px;">&#10004; Account Ready</h3>
+      <pre id="creds-result-text" style="background:#F1F5F9; padding:14px; border-radius:12px; font-size:14px; font-weight:800; text-align:left; direction:ltr; white-space:pre-wrap; margin-bottom:12px;"></pre>
+      <div class="row-2">
+        <button type="button" class="btn btn-blue" id="btn-copy-pw-only" onclick="copyCredsResult()">Copy Password</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('modal-creds-result')">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM HTML ADMIN PIN DIALOG (REPLACES BROWSER PROMPT) -->
+  <div id="modal-pin-ask" class="modal-backdrop hidden" style="z-index:110;">
+    <div class="modal-box" style="max-width:380px;">
+      <h3 id="lbl-pin-modal-title" style="color:var(--jade-blue); margin-bottom:10px; font-size:15px;"></h3>
+      <input id="inp-pin-modal" class="inp" type="password" inputmode="numeric" maxlength="4" placeholder="1234" style="text-align:center; font-size:20px; letter-spacing:8px; margin-bottom:12px;">
+      <div class="row-2">
+        <button type="button" class="btn btn-blue" id="btn-pin-confirm">OK</button>
+        <button type="button" class="btn btn-outline" id="btn-pin-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED TRANSFORMER ROOM IMAGE VIEWER & ADMIN UPLOADER MODAL -->
+  <div id="modal-tr-image" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="tr-modal-title" style="color:var(--jade-blue);"></h3>
+        <button type="button" class="btn btn-outline" style="padding:5px 12px;" onclick="closeModal('modal-tr-image')" id="btn-close-tr"></button>
+      </div>
+      <div class="zoom-stage">
+        <img id="tr-modal-img" alt="Transformer Room Diagram">
+      </div>
+      <div style="display:flex; justify-content:center; gap:8px; margin-bottom:12px;">
+        <button type="button" class="btn btn-outline" onclick="zoomTrImage(0.25)" data-jade-sld-hide="1">Zoom +</button>
+        <button type="button" class="btn btn-outline" onclick="zoomTrImage(-0.25)" data-jade-sld-hide="1">Zoom -</button>
+        <button type="button" class="btn btn-outline" onclick="resetTrZoom()" data-jade-sld-hide="1">100%</button>
+      </div>
+      <div id="tr-network-tree-box" style="border-top:1px solid var(--jade-border); margin:10px 0; padding-top:10px;"></div>
+      <div id="tr-admin-upload-box" class="hidden" style="border-top:1px solid var(--jade-border); padding-top:12px;">
+        <label id="lbl-tr-upload" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:6px;"></label>
+        <div class="row-2">
+          <input id="inp-tr-image-file" class="inp" type="file" accept="image/*">
+          <button type="button" class="btn btn-orange" onclick="uploadTransformerRoomImage()">Upload (PIN)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD NEW PANEL MODAL -->
+  <div id="modal-add-panel" class="modal-backdrop jw-backdrop hidden">
+  <div class="jw-shell">
+    <div class="jw-topbar">
+      <button type="button" class="jw-back-btn" id="jw-btn-top-back" onclick="jwHandleTopBack()" title="رجوع">&#10094;</button>
+      <h3 class="jw-topbar-title" id="jw-topbar-title">إنشاء لوحة جديدة</h3>
+      <span class="jw-step-pill" id="jw-step-indicator">1 / 3</span>
+    </div>
+
+    <div class="jw-body" id="jw-scroll-body">
+      <div id="jw-error-box" class="jw-err-banner hidden"></div>
+
+      <!-- SCREEN 1: Basic & Technical Info -->
+      <div id="jw-screen-1" class="jw-screen">
+        <div class="jw-card">
+          <div class="jw-sec-hdr">
+            <span class="jw-sec-icon">&#9638;</span>
+            <span>البيانات الأساسية للوحة</span>
+          </div>
+
+          <div class="jw-field">
+            <label class="jw-label"><span class="jw-req">*</span>اسم اللوحة</label>
+            <input id="jw-name" class="jw-inp" type="text" placeholder="لوحة توزيع فرعية">
+          </div>
+
+          <div class="jw-field">
+            <label class="jw-label"><span class="jw-req">*</span>كود اللوحة</label>
+            <input id="jw-code" class="jw-inp" type="text" placeholder="DB-001" dir="ltr" style="text-align:right;" oninput="jwUpdateLiveQrTag()">
+            <div id="jw-live-qr-hint" style="margin-top:8px; background:linear-gradient(135deg,#EFF6FF,#F8FAFC); border:1.5px solid #93C5FD; border-radius:12px; padding:10px 12px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:150px;">
+                  <div style="font-size:12px; color:#1E40AF; font-weight:800; margin-bottom:3px;">&#9635; رمز QR التلقائي للوحة (مفعل فوريا):</div>
+                  <div id="jw-live-qr-val" dir="ltr" style="font-size:12.5px; font-weight:800; color:#0F172A; background:#FFFFFF; border:1px solid #BFDBFE; border-radius:7px; padding:4px 8px; display:inline-block;">JADE-QR:---</div>
+                  <div id="jw-live-qr-status" style="font-size:11px; color:#475569; margin-top:4px;">اكتب كود اللوحة لتوليد الباركود تلقائياً</div>
+                  <div id="jw-live-qr-actions" class="hidden" style="display:flex; gap:6px; margin-top:7px; flex-wrap:wrap;">
+                    <button type="button" class="jw-mini-photo-btn" style="background:#005CE6;color:#FFF;border-color:#005CE6;" onclick="jwDownloadLivePreviewQr()">&#11015; تحميل ملصق QR</button>
+                    <button type="button" class="jw-mini-photo-btn" onclick="jwPrintLivePreviewQr()">&#128424; طباعة الملصق</button>
+                  </div>
+                </div>
+                <div id="jw-live-qr-thumb-wrap" style="width:92px; height:92px; background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:10px; display:flex; align-items:center; justify-content:center; padding:5px; box-shadow:0 2px 8px rgba(15,41,74,0.06);">
+                  <span id="jw-live-qr-placeholder" style="font-size:10.5px; color:#94A3B8; text-align:center; font-weight:700;">معاينة QR</span>
+                  <img id="jw-live-qr-thumb" alt="Live QR" style="display:none; width:100%; height:100%; object-fit:contain; border-radius:6px;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jw-field">
+            <label class="jw-label"><span class="jw-req">*</span>نوع اللوحة</label>
+            <select id="jw-type" class="jw-select">
+              <option value="لوحة عمومي المحول">لوحة عمومي المحول</option>
+              <option value="لوحة توزيع في غرفة المحول">لوحة توزيع في غرفة المحول</option>
+              <option value="لوحة توزيع خارج غرفة المحول">لوحة توزيع خارج غرفة المحول</option>
+              <option value="لوحة فرعية">لوحة فرعية</option>
+              <option value="__custom__">+ اسم آخر (كتابة يدوية)</option>
+            </select>
+          </div>
+
+          <div class="jw-field" id="jw-tr-field-wrap">
+            <label class="jw-label" for="jw-tr-num"><span class="jw-req">*</span>غرفة المحول التابع لها اللوحة</label>
+            <select id="jw-tr-num" class="jw-select">
+              <option value="1">غرفة محول 1 (TR 1)</option>
+              <option value="2">غرفة محول 2 (TR 2)</option>
+              <option value="3">غرفة محول 3 (TR 3)</option>
+              <option value="4">غرفة محول 4 (TR 4)</option>
+              <option value="5">غرفة محول 5 (TR 5)</option>
+              <option value="6">غرفة محول 6 (TR 6)</option>
+            </select>
+          </div>
+
+          <div class="jw-field">
+            <label class="jw-label"><span class="jw-req">*</span>الموقع</label>
+            <select id="jw-hall-sel" class="jw-select" onchange="jwToggleCustomInput('hall')">
+              <option value="__custom__">+ موقع آخر (كتابة يدوية)</option>
+            </select>
+            <input id="jw-hall-custom" class="jw-inp hidden" style="margin-top:7px;" placeholder="اكتب اسم الموقع أو المبنى...">
+          </div>
+
+          <div class="jw-grid-2">
+            <div class="jw-field">
+              <label class="jw-label">الدور</label>
+              <select id="jw-floor-sel" class="jw-select" onchange="jwToggleCustomInput('floor')">
+                <option value="الدور الأول">الدور الأول</option>
+                <option value="الدور الأرضي">الدور الأرضي</option>
+                <option value="الدور الثاني">الدور الثاني</option>
+                <option value="الدور الثالث">الدور الثالث</option>
+                <option value="السطح / البدروم">السطح / البدروم</option>
+                <option value="__custom__">+ دور آخر...</option>
+              </select>
+              <input id="jw-floor-custom" class="jw-inp hidden" style="margin-top:7px;" placeholder="اكتب الدور...">
+            </div>
+
+            <div class="jw-field">
+              <label class="jw-label">القسم</label>
+              <select id="jw-dept-sel" class="jw-select" onchange="jwToggleCustomInput('dept')">
+              <option value="__custom__">+ قسم آخر (كتابة يدوية)</option>
+            </select>
+              <input id="jw-dept-custom" class="jw-inp hidden" style="margin-top:7px;" placeholder="اكتب القسم...">
+            </div>
+          </div>
+        </div>
+
+        <div class="jw-card">
+          <div class="jw-sec-hdr">
+            <span class="jw-sec-icon">&#9881;</span>
+            <span>البيانات الفنية (اختياري)</span>
+          </div>
+          <div class="jw-grid-2">
+            <div class="jw-field">
+              <label class="jw-label">الجهد المقنن</label>
+              <input id="jw-volt" class="jw-inp" type="text" placeholder="400 / 230 فولت" value="400 / 230 فولت">
+            </div>
+            <div class="jw-field">
+              <label class="jw-label">التيار المقنن</label>
+              <input id="jw-amp" class="jw-inp" type="text" placeholder="630 أمبير">
+            </div>
+            <div class="jw-field">
+              <label class="jw-label">الشركة المصنعة</label>
+              <input id="jw-mfg" class="jw-inp" type="text" placeholder="Schneider">
+            </div>
+            <div class="jw-field">
+              <label class="jw-label">الموديل</label>
+              <input id="jw-model" class="jw-inp" type="text" placeholder="Prisma">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: Panel Photos (Multiple Exterior & Interior Photos + Per-Photo Note) -->
+      <div id="jw-screen-2" class="jw-screen hidden">
+        <div class="jw-card">
+          <div class="jw-slot-hdr-row">
+            <div class="jw-sec-hdr" style="margin-bottom:0;">
+              <span class="jw-sec-icon">&#128247;</span>
+              <span>صور اللوحة من الخارج</span>
+            </div>
+            <span class="jw-slot-count-pill" id="jw-ext-count-badge">0 صور</span>
+          </div>
+          <div id="jw-ext-photos-list"></div>
+          <button type="button" class="jw-slot-add-btn" id="jw-btn-add-ext-photo" onclick="jwPickSlotPhotos('exterior', -1)">
+            &#128247; + إضافة صورة للوحة من الخارج
+          </button>
+        </div>
+
+        <div class="jw-card">
+          <div class="jw-slot-hdr-row">
+            <div class="jw-sec-hdr" style="margin-bottom:0;">
+              <span class="jw-sec-icon">&#128247;</span>
+              <span>صور اللوحة من الداخل</span>
+            </div>
+            <span class="jw-slot-count-pill" id="jw-int-count-badge">0 صور</span>
+          </div>
+          <div id="jw-int-photos-list"></div>
+          <button type="button" class="jw-slot-add-btn" id="jw-btn-add-int-photo" onclick="jwPickSlotPhotos('interior', -1)">
+            &#128247; + إضافة صورة للوحة من الداخل
+          </button>
+        </div>
+
+        <!-- Hidden legacy placeholders for 100% compatibility -->
+        <div class="hidden" aria-hidden="true">
+          <div id="jw-prev-ext"></div>
+          <input id="jw-file-ext" type="file" accept="image/*" multiple onchange="jwHandlePanelPhoto('exterior', this)">
+          <input id="jw-desc-ext" type="text">
+          <div id="jw-prev-int"></div>
+          <input id="jw-file-int" type="file" accept="image/*" multiple onchange="jwHandlePanelPhoto('interior', this)">
+          <input id="jw-desc-int" type="text">
+        </div>
+      </div>
+      <!-- SCREEN 3: Feeding Paths List -->
+      <div id="jw-screen-3" class="jw-screen hidden">
+        <div class="jw-card">
+          <div class="jw-sec-hdr" style="margin-bottom:4px;">
+            <span class="jw-sec-icon">&#128268;</span>
+            <span>إضافة مسارات التغذية</span>
+          </div>
+          <p style="font-size:12.8px; color:#64748B; margin:0 0 12px 0;">يمكنك إضافة أكثر من مسار حسب طبيعة اللوحة.</p>
+          <button type="button" class="jw-btn jw-btn-primary jw-btn-block" onclick="jwCreateNewPath()">+ إضافة مسار جديد</button>
+        </div>
+        <div id="jw-paths-container"></div>
+      </div>
+
+      <!-- SCREEN 4: Feeding Path Details (Professional Path Header + Vertically Stacked Step Photos & Notes) -->
+      <div id="jw-screen-4" class="jw-screen hidden">
+        <div class="jw-pro-path-cfg">
+          <div class="jw-pro-path-row">
+            <span class="jw-pro-path-lbl">&#128268; تصنيف المسار:</span>
+            <select id="jw-path-role-sel" class="jw-select jw-pro-role-select" onchange="jwUpdateActivePathRole(this.value)">
+              <option value="main">المسار الرئيسي</option>
+              <option value="backup">مسار احتياطي</option>
+            </select>
+          </div>
+          <div class="jw-field" style="margin-bottom:0;">
+            <label class="jw-label" style="font-size:12.2px;margin-bottom:4px;">ملاحظة المسار (اختياري)</label>
+            <input id="jw-path-note-inp" class="jw-inp" type="text" placeholder="اكتب ملاحظة عامة على هذا المسار..." oninput="jwUpdateActivePathNote(this.value)">
+          </div>
+          <div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:7px 10px;font-size:11.8px;font-weight:800;color:#9A3412;">
+            &#129517; ترتيب خطوات وصور المسار: ابدأ من جهة الحمل (الخطوة 1) رجوعاً حتى المحول (آخر خطوة)
+          </div>
+          <button type="button" class="jw-pro-target-btn" id="jw-btn-prepend-target-step" onclick="jwPrependTargetPanelStep()">
+            + إدراج اللوحة المستهدفة كأول خطوة في المسار
+          </button>
+          <button type="button" class="jw-pro-target-btn" id="jw-btn-append-target-step" onclick="jwAppendTargetPanelStep()">
+            + إدراج اللوحة المستهدفة كآخر خطوة في المسار
+          </button>
+        </div>
+
+        <div id="jw-steps-timeline"></div>
+        <input id="jw-step-quick-photo" type="file" accept="image/*" multiple class="hidden" onchange="jwHandleQuickStepPhoto(this)">
+      </div>
+      <!-- SCREEN 5: Add/Edit Step in Feeding Path -->
+      <div id="jw-screen-5" class="jw-screen hidden">
+        <div class="jw-card">
+          <div class="jw-type-grid" id="jw-type-grid">
+            <div class="jw-type-tile active" data-type="breaker" onclick="jwSelectStepType('breaker')">
+              <div class="jw-type-ico">&#9889;</div>
+              <div class="jw-type-name">قاطع</div>
+              <div class="jw-type-sub">قاطع مغذي أو فرعي</div>
+            </div>
+            <div class="jw-type-tile" data-type="transformer" onclick="jwSelectStepType('transformer')">
+              <div class="jw-type-ico">&#128267;</div>
+              <div class="jw-type-name">محول</div>
+              <div class="jw-type-sub">مصدر التغذية</div>
+            </div>
+            <div class="jw-type-tile" data-type="tr_room" onclick="jwSelectStepType('tr_room')">
+              <div class="jw-type-ico">&#127968;</div>
+              <div class="jw-type-name">غرفة محول</div>
+              <div class="jw-type-sub">غرفة المحول ورقمها</div>
+            </div>
+            <div class="jw-type-tile" data-type="panel" onclick="jwSelectStepType('panel')">
+              <div class="jw-type-ico">&#9638;</div>
+              <div class="jw-type-name">لوحة توزيع</div>
+              <div class="jw-type-sub">لوحة رئيسية أو فرعية</div>
+            </div>
+            <div class="jw-type-tile" data-type="cable" onclick="jwSelectStepType('cable')">
+              <div class="jw-type-ico">&#128279;</div>
+              <div class="jw-type-name">كابل</div>
+              <div class="jw-type-sub">بيانات الكابل ومساره</div>
+            </div>
+            <div class="jw-type-tile" data-type="other" onclick="jwSelectStepType('other')">
+              <div class="jw-type-ico">&#10010;</div>
+              <div class="jw-type-name">أخرى</div>
+              <div class="jw-type-sub">أي عنصر آخر</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="jw-card">
+          <div class="jw-sec-hdr">
+            <span class="jw-sec-icon">&#128221;</span>
+            <span>معلومات إضافية (اختيارية)</span>
+          </div>
+          <div class="jw-field">
+            <label class="jw-label"><span class="jw-req">*</span>المسمى</label>
+            <input id="jw-step-title" class="jw-inp" type="text" placeholder="أدخل اسم الخطوة (مثال: المحول TR-01)">
+          </div>
+          <div class="jw-field">
+            <label class="jw-label" id="jw-step-code-lbl">رقم القاطع / اللوحة</label>
+            <input id="jw-step-code" class="jw-inp" type="text" placeholder="أدخل الرقم أو الرمز">
+          </div>
+          <div class="jw-field">
+            <label class="jw-label">وصف</label>
+            <textarea id="jw-step-desc" class="jw-textarea" rows="2" placeholder="أدخل وصف مختصر"></textarea>
+          </div>
+          <div class="jw-field" style="margin-top:14px;">
+            <div class="jw-slot-hdr-row" style="margin-bottom:10px;">
+              <label class="jw-label" style="margin-bottom:0;font-size:13.6px;color:#0F294A;">&#128248; صور الخطوة والملاحظات (اختياري)</label>
+              <span class="jw-slot-count-pill" id="jw-step-form-photo-count">0 صور</span>
+            </div>
+            <div id="jw-step-form-prev" class="jw-pro-photos-host"></div>
+            <input id="jw-step-form-file" type="file" accept="image/*" multiple class="hidden" onchange="jwHandleStepFormPhoto(this)">
+          </div>
+      </div>
+
+      <!-- SCREEN 6: Generated QR Label Card for Easy Search & Printing -->
+      <div id="jw-screen-6" class="jw-screen hidden">
+        <div id="jw-qr-saved-banner" class="jw-card" style="background:#ECFDF5; border-color:#A7F3D0; color:#065F46; text-align:center; padding:12px;">
+          <div style="font-size:15px; font-weight:800;">&#9989; تم حفظ اللوحة وتوليد رمز الـ QR بنجاح!</div>
+          <div style="font-size:12.2px; margin-top:3px;">يمكنك تحميل ملصق الـ QR أو طباعته للبحث السريع بالمسح الضوئي.</div>
+        </div>
+
+        <div class="jw-card" id="jw-qr-printable-card" style="text-align:center; padding:18px 15px;">
+          <div style="font-size:15.5px; font-weight:800; color:#004AAD; margin-bottom:4px;" id="jw-qr-panel-name"></div>
+          <div style="font-size:13.5px; font-weight:800; color:#0F294A; margin-bottom:12px;" id="jw-qr-panel-code"></div>
+
+          <div style="display:inline-flex; align-items:center; justify-content:center; min-height:210px; min-width:210px; max-width:260px; background:#FFFFFF; border:2px solid #DCE7F7; border-radius:16px; padding:10px; box-shadow:0 4px 14px rgba(0,74,173,0.08); margin:0 auto 12px;">
+            <img id="jw-qr-img" alt="QR Code" style="max-width:100%; height:auto; display:block; border-radius:8px;">
+          </div>
+
+          <div style="background:#F8FAFE; border:1px solid #E2ECF9; border-radius:10px; padding:8px 12px; font-size:12.5px; color:#334155; margin-bottom:14px;">
+            كود البحث والمسح: <strong id="jw-qr-value-txt" dir="ltr" style="color:#005CE6;"></strong>
+          </div>
+
+          <div class="jw-grid-2">
+            <button type="button" class="jw-btn jw-btn-primary" onclick="jwDownloadQrPng()">&#11015; تحميل صورة QR</button>
+            <button type="button" class="jw-btn jw-btn-secondary" onclick="jwPrintQrCard()">&#128424; طباعة الملصق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="jw-footer" id="jw-footer-bar"></div>
+
+    <!-- Hidden Legacy Elements for 100% Backwards Compatibility -->
+    <div class="hidden" aria-hidden="true">
+      <input id="np-edit-code"><input id="np-num"><input id="np-code"><input id="np-name">
+      <select id="np-type"></select><select id="np-tr"></select><select id="np-fed"></select>
+      <input id="np-fbrk"><input id="np-amp"><input id="np-dept"><input id="np-floor">
+      <input id="np-hall"><input id="np-wh"><input id="np-volt"><input id="np-brk">
+      <input id="np-cbl"><textarea id="np-out-breakers"></textarea>
+      <span id="lbl-modal-photo-tbl"></span>
+      <div id="modal-feeder-photos-list"></div>
+      <input type="file" id="inp-modal-feeder-photo-pick">
+    </div>
+  </div>
+</div>
+
+  <!-- ADMIN RECOVERY MODAL -->
+  <div id="modal-recovery" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="color:var(--jade-blue);">Admin PIN Recovery</h3>
+        <button type="button" class="btn btn-outline" onclick="closeModal('modal-recovery')">X</button>
+      </div>
+      <div class="form-group">
+        <input id="rec-user" class="inp" placeholder="Admin Username">
+      </div>
+      <div class="form-group">
+        <input id="rec-pw" class="inp" type="password" placeholder="Current Admin Password">
+      </div>
+      <div class="form-group">
+        <input id="rec-new-pin" class="inp" type="password" inputmode="numeric" maxlength="4" placeholder="New 4-Digit PIN">
+      </div>
+      <button type="button" class="btn btn-blue btn-block" onclick="recoverPinWithPassword()">Reset PIN via Password</button>
+    </div>
+  </div>
+
+  
+  <!-- JADE_MODAL_PANEL_QR_V31 -->
+  <div id="modal-panel-qr" class="hidden" style="position:fixed;inset:0;z-index:99990;background:rgba(10,30,65,0.62);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#FFFFFF;color:#14253E;width:100%;max-width:380px;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,0.28);border:1px solid #DCE5F2;text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <h3 id="jqr-modal-title" style="font-size:16px;font-weight:800;color:#0A4D9C;margin:0;">ملصق باركود اللوحة (QR)</h3>
+        <button type="button" onclick="window.closePanelQrModal && window.closePanelQrModal()" style="border:none;background:#F1F5F9;color:#334155;width:32px;height:32px;border-radius:50%;font-size:16px;font-weight:800;cursor:pointer;">&times;</button>
+      </div>
+      <div id="jqr-panel-badge" style="font-size:13.5px;font-weight:800;color:#14253E;margin-bottom:3px;" dir="ltr"></div>
+      <div id="jqr-panel-sub" style="font-size:12px;color:#60728A;margin-bottom:12px;"></div>
+      <div id="jqr-img-box" style="min-height:210px;display:flex;align-items:center;justify-content:center;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:14px;padding:12px;margin-bottom:14px;">
+        <span id="jqr-status-txt" style="font-size:13px;color:#60728A;">جاري توليد ملصق الباركود...</span>
+        <img id="jqr-img-el" alt="Panel QR" style="display:none;max-width:100%;max-height:240px;border-radius:8px;margin:0 auto;" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <button type="button" id="jqr-btn-download" class="btn btn-blue" style="width:100%;justify-content:center;">تحميل PNG</button>
+        <button type="button" id="jqr-btn-print" class="btn btn-orange" style="width:100%;justify-content:center;">طباعة الملصق</button>
+      </div>
+      <button type="button" id="jqr-btn-close" onclick="window.closePanelQrModal && window.closePanelQrModal()" class="btn btn-outline" style="width:100%;justify-content:center;">إغلاق</button>
+    </div>
+  </div>
+
+  <script defer src="/static/js/jade_turbo_v127.js?v=v153_1798651911"></script>
+  <script src="/static/js/jade_local_engine_v129.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_offline_queue.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_i18n.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/vendor/jsqr.min.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_app.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_wizard.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_cards_edit.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_touch_reorder.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_rbac_ui.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_i18n_full.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_pwa_admin.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_tr_sld.js?v=v153_1798651911"></script>
+  <script id="jade-sw-autorefresh-v47">
+(function(){
+  if ("serviceWorker" in navigator) {
+    var refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function() {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(r) { r.update().catch(function(){}); });
+    }).catch(function(){});
+  }
+})();
+</script>
+  <script defer src="/static/js/jade_feeder_tree_v65.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_back_nav.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_qr_pro_v73.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_easy_panel_v86.js?v=v153_1798651911"></script>
+<script defer src="/static/js/jade_tr2_cascade_v135.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_ops_specs_v87.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_rbac_sync_v101.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_factory_suite_v108.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_banner_qr_v124.js?v=v153_1798651911"></script>
+  <script defer src="/static/js/jade_login_msg_v126.js?v=v153_1798651911"></script>
+  <script src="/static/js/jade_session_sync_v128.js?v=v153_1798651911"></script>
+
+
+
+
+
+<script id="jade-hdr-dock-v142">
+(function () {
+  "use strict";
+  var SYNC_BANNER_RE = /مزامنة\s*قاعدة\s*البيانات|جاري\s*المزامنة|مزامنة\s*البيانات/;
+
+  function ensureMasterTailStyle() {
+    // Keep authoritative v146 style at the VERY END of document.body so it outranks every dynamic <head> <style>!
+    var st = document.getElementById("jade-v146-master-tail-style");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "jade-v146-master-tail-style";
+      st.textContent =
+        "html,body,html.jade-home-fixed-html-v98,body.jade-home-fixed-v98{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;}" +
+        "html body .hidden,html body [hidden],html body #app-shell.hidden,html body main.container.hidden,html[data-jade-unauth-v153=\"1\"] body #app-shell,html body[data-jade-unauth-v153=\"1\"] #app-shell,html[data-jade-unauth-v153=\"1\"] body header.top-bar,html body[data-jade-unauth-v153=\"1\"] header.top-bar,html[data-jade-unauth-v153=\"1\"] body main.container,html body[data-jade-unauth-v153=\"1\"] main.container,html[data-jade-unauth-v153=\"1\"] body .bottom-nav,html body[data-jade-unauth-v153=\"1\"] .bottom-nav,html[data-jade-unauth-v153=\"1\"] body nav.bottom-nav,html body[data-jade-unauth-v153=\"1\"] nav.bottom-nav{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;height:0!important;min-height:0!important;max-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important;}" +
+        "html:not([data-jade-unauth-v153=\"1\"]) body:not([data-jade-unauth-v153=\"1\"]) #app-shell:not(.hidden),html:not([data-jade-unauth-v153=\"1\"]) body.jade-home-fixed-v98:not([data-jade-unauth-v153=\"1\"]) #app-shell:not(.hidden),html:not([data-jade-unauth-v153=\"1\"]) body:not([data-jade-unauth-v153=\"1\"]) main.container:not(.hidden),html:not([data-jade-unauth-v153=\"1\"]) body.jade-home-fixed-v98:not([data-jade-unauth-v153=\"1\"]) main.container:not(.hidden){display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;}" +
+        "html:not([data-jade-unauth-v153=\"1\"]) body:not([data-jade-unauth-v153=\"1\"]) main.container:not(.hidden){padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important;}" +
+        "html body header.top-bar > *:not(#jade-v145-hdr-shell){display:none!important;width:0!important;max-width:0!important;overflow:hidden!important;padding:0!important;margin:0!important;}";
+    }
+    if (document.body && document.body.lastElementChild !== st) {
+      document.body.appendChild(st);
+    }
+  }
+
+  function unlockPageScrollV146() {
+    try {
+      document.documentElement.classList.remove("jade-home-fixed-html-v98");
+      if (document.body) {
+        document.body.classList.remove("jade-home-fixed-v98");
+      }
+      // Unless a fullscreen modal overlay is actively blocking background scroll, ensure body/html scroll freely
+      var sldOpen = document.querySelector(".jade-sld-fs-modal:not(.hidden)");
+      if (!sldOpen || sldOpen.offsetParent === null) {
+        if (document.documentElement.style.overflow === "hidden") {
+          document.documentElement.style.overflow = "";
+        }
+        if (document.body && document.body.style.overflow === "hidden") {
+          document.body.style.overflow = "";
+        }
+      }
+    } catch (_) {}
+  }
+
+  function getLiveMeOnlyV153() {
+    try {
+      if (window.__JADE_BRIDGE__ && window.__JADE_BRIDGE__.getState) {
+        var s = window.__JADE_BRIDGE__.getState();
+        if (s && s.me && (s.me.id || s.me.username || (s.me.user && (s.me.user.id || s.me.user.username)))) {
+          return s.me.user || s.me;
+        }
+      }
+      if (window.state && window.state.me && (window.state.me.id || window.state.me.username || (window.state.me.user && (window.state.me.user.id || window.state.me.user.username)))) {
+        return window.state.me.user || window.state.me;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function hasStoredTokenV153() {
+    if (typeof window.__JADE_HAS_ACTIVE_SESSION_V153__ === "function" && window.__JADE_HAS_ACTIVE_SESSION_V153__()) {
+      return true;
+    }
+    if (typeof window.__JADE_GET_STORED_AUTH_TOKEN_V153__ === "function" && window.__JADE_GET_STORED_AUTH_TOKEN_V153__()) {
+      return true;
+    }
+    try {
+      var pKeys = ["jade_token", "token", "auth_token", "jade_auth_token", "jade_session_token_v128", "jade_armor_token_v153"];
+      for (var i = 0; i < pKeys.length; i++) {
+        var v = (localStorage.getItem(pKeys[i]) || "").trim();
+        if (v && v !== "null" && v !== "undefined" && v.length > 10) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function getMe() {
+    var live = getLiveMeOnlyV153();
+    if (live) {
+      // Continuously keep offline profile backup fresh whenever an account is actively logged in!
+      if (typeof window.__JADE_SAVE_OFFLINE_ME_V153__ === "function") {
+        try { window.__JADE_SAVE_OFFLINE_ME_V153__(live); } catch (_) {}
+      }
+      return live;
+    }
+    // NEVER return a stale cached user profile if there is NO active auth token!
+    if (!hasStoredTokenV153()) return null;
+    var keys = ["jade_armor_me_v143", "jade_cached_me_v128"];
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var raw = localStorage.getItem(keys[i]);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.id || parsed.username || (parsed.user && (parsed.user.id || parsed.user.username)))) {
+            return parsed.user || parsed;
+          }
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function findLoginScreenElV153() {
+    var direct = document.querySelector("#login-screen, #auth-screen, #login-view, #auth-view, #view-login, .login-screen, .auth-screen");
+    if (direct && !direct.closest("#app-shell")) return direct;
+    var pwInputs = document.querySelectorAll('input[type="password"]');
+    for (var i = 0; i < pwInputs.length; i++) {
+      var inp = pwInputs[i];
+      if (inp.closest("#app-shell, #card-modal, .modal")) continue;
+      var cur = inp;
+      while (cur && cur.parentElement && cur.parentElement !== document.body) {
+        cur = cur.parentElement;
+      }
+      if (cur && cur.parentElement === document.body && cur.id !== "app-shell") return cur;
+    }
+    return null;
+  }
+
+  var _wasUnauthLockedV153 = null;
+  function syncAuthShellGateV153() {
+    try {
+      var appShell = document.getElementById("app-shell");
+      var loginEl = findLoginScreenElV153();
+      var liveMe = getLiveMeOnlyV153();
+      var hasTok = hasStoredTokenV153();
+      var hasAccount = Boolean(liveMe || (hasTok && getMe()));
+
+      var shellExplicitlyHidden = Boolean(appShell && (appShell.classList.contains("hidden") || appShell.hasAttribute("hidden")));
+      var loginExplicitlyVisible = Boolean(
+        loginEl &&
+        !loginEl.classList.contains("hidden") &&
+        !loginEl.hasAttribute("hidden") &&
+        loginEl.style.display !== "none"
+      );
+
+      // Lock main interface whenever:
+      // 1) No authenticated account exists (online or offline), OR
+      // 2) #app-shell is hidden, OR
+      // 3) Login screen is visible and no live account is mounted yet.
+      var shouldLock = !hasAccount || shellExplicitlyHidden || (loginExplicitlyVisible && !liveMe);
+
+      // However, if an account IS authenticated (e.g. liveMe is active, or #app-shell was unhidden with valid token/offline me),
+      // unlock immediately and ensure Login screen never overlaps!
+      if (hasAccount && !shellExplicitlyHidden && (liveMe || !loginExplicitlyVisible)) {
+        shouldLock = false;
+      }
+
+      if (shouldLock) {
+        if (document.documentElement.getAttribute("data-jade-unauth-v153") !== "1") {
+          document.documentElement.setAttribute("data-jade-unauth-v153", "1");
+        }
+        if (document.body && document.body.getAttribute("data-jade-unauth-v153") !== "1") {
+          document.body.setAttribute("data-jade-unauth-v153", "1");
+        }
+        if (!hasAccount && appShell && !appShell.classList.contains("hidden")) {
+          appShell.classList.add("hidden");
+        }
+        if (!hasAccount && loginEl && loginEl.classList.contains("hidden")) {
+          loginEl.classList.remove("hidden");
+        }
+        if (_wasUnauthLockedV153 !== true) {
+          _wasUnauthLockedV153 = true;
+          try { window.scrollTo(0, 0); } catch (_) {}
+        }
+      } else {
+        document.documentElement.removeAttribute("data-jade-unauth-v153");
+        if (document.body) document.body.removeAttribute("data-jade-unauth-v153");
+        if (loginEl && !loginEl.classList.contains("hidden")) {
+          loginEl.classList.add("hidden");
+        }
+        _wasUnauthLockedV153 = false;
+      }
+    } catch (_) {}
+  }
+  window.__JADE_SYNC_AUTH_GATE_V153__ = syncAuthShellGateV153;
+
+  function roleLabel(me) {
+    if (!me) return "";
+    if (me.role_label || me.title_ar || me.job_title) {
+      return String(me.role_label || me.title_ar || me.job_title);
+    }
+    var r = String(me.role || me.account_type || "").toLowerCase();
+    if (r === "admin" || r === "super_admin" || r === "owner" || r === "supervisor") return "مشرف";
+    if (r === "technician" || r === "tech") return "فني";
+    if (r === "visitor") return "زائر";
+    return me.role || "";
+  }
+
+  function isAdmin(me) {
+    var r = (me && String(me.role || me.account_type || "").toLowerCase()) || "";
+    return (
+      r === "admin" ||
+      r === "super_admin" ||
+      r === "owner" ||
+      document.documentElement.getAttribute("data-jade-is-admin-v113") === "1"
+    );
+  }
+
+  function initialsFromName(name) {
+    var s = String(name || "J").trim();
+    if (!s) return "J";
+    var parts = s.split(/\s+/);
+    if (parts.length >= 2) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    return s.slice(0, 2).toUpperCase();
+  }
+
+  function buildLockedHeaderOnce(hdr) {
+    var shell = document.getElementById("jade-v145-hdr-shell");
+    if (!shell) {
+      ["jade-v142-left-controls", "jade-v142-right-controls"].forEach(function (oldId) {
+        var el = document.getElementById(oldId);
+        if (el) el.remove();
+      });
+
+      shell = document.createElement("div");
+      shell.id = "jade-v145-hdr-shell";
+      shell.innerHTML =
+        '<div id="jade-v145-user-side">' +
+          '<div id="jade-v145-avatar-box">' +
+            '<img id="jade-v145-avatar-img" alt="">' +
+            '<span id="jade-v145-avatar-fallback">JD</span>' +
+          '</div>' +
+          '<div id="jade-v145-user-meta">' +
+            '<div id="jade-v145-user-name">JADE TEXTILE CAIRO</div>' +
+            '<div id="jade-v145-user-sub">' +
+              '<span id="jade-v145-role-pill" style="display:none;"></span>' +
+              '<span id="jade-v145-net-dot">● متصل</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div id="jade-v145-actions-side">' +
+          '<button type="button" id="jade-v145-sync-btn">' +
+            '<span style="font-size:13px;line-height:1;">⟳</span>' +
+            '<span>مزامنة</span>' +
+          '</button>' +
+          '<div id="jade-v145-bell-slot"></div>' +
+        '</div>';
+
+      hdr.appendChild(shell);
+
+      var syncBtn = document.getElementById("jade-v145-sync-btn");
+      if (syncBtn) {
+        syncBtn.onclick = function () {
+          if (window.JadeOfflineQueue && window.JadeOfflineQueue.triggerManualSmartSync) {
+            window.JadeOfflineQueue.triggerManualSmartSync();
+          } else if (window.jadeSyncAllChangesV128) {
+            window.jadeSyncAllChangesV128({ force: true });
+          }
+        };
+      }
+    }
+    return shell;
+  }
+
+  function hideAllLegacyHeaderChildren(hdr) {
+    // First rescue #jade-hdr-alerts-icons-v112 into #jade-v145-bell-slot BEFORE hiding legacy header divs!
+    var slot = document.getElementById("jade-v145-bell-slot");
+    var wrap = document.getElementById("jade-hdr-alerts-icons-v112");
+    if (slot && wrap && wrap.parentNode !== slot) {
+      slot.appendChild(wrap);
+    }
+    // Inline display:none !important on EVERY direct child of header.top-bar except #jade-v145-hdr-shell!
+    Array.prototype.forEach.call(hdr.children, function (ch) {
+      if (ch.id !== "jade-v145-hdr-shell") {
+        ch.style.setProperty("display", "none", "important");
+        ch.style.setProperty("width", "0px", "important");
+        ch.style.setProperty("overflow", "hidden", "important");
+      }
+    });
+  }
+
+  function deduplicateAndDockBell(admin) {
+    var slot = document.getElementById("jade-v145-bell-slot");
+    if (!slot) return;
+    var allBells = document.querySelectorAll("#jade-hdr-notifs-btn-v112, .jade-hdr-ico-btn-v112");
+    var wrap = document.getElementById("jade-hdr-alerts-icons-v112");
+
+    if (!admin) {
+      allBells.forEach(function (b) { b.remove(); });
+      if (wrap) wrap.remove();
+      slot.style.display = "none";
+      return;
+    }
+
+    slot.style.display = "inline-flex";
+    if (wrap) {
+      if (wrap.parentNode !== slot) {
+        slot.appendChild(wrap);
+      }
+      allBells.forEach(function (b) {
+        if (!wrap.contains(b)) b.remove();
+      });
+      var innerBells = wrap.querySelectorAll("button");
+      for (var i = 1; i < innerBells.length; i++) {
+        innerBells[i].remove();
+      }
+    }
+  }
+
+  function updateLockedHeaderState() {
+    if (typeof window.__JADE_ENSURE_OUTERMOST_FETCH_V153__ === "function") {
+      try { window.__JADE_ENSURE_OUTERMOST_FETCH_V153__(); } catch (_) {}
+    }
+    ensureMasterTailStyle();
+    syncAuthShellGateV153();
+    unlockPageScrollV146();
+
+    var hdr = document.querySelector("header.top-bar");
+    if (!hdr) return;
+    buildLockedHeaderOnce(hdr);
+    hideAllLegacyHeaderChildren(hdr);
+
+    var me = getMe();
+    var admin = isAdmin(me);
+    deduplicateAndDockBell(admin);
+
+    var nmEl = document.getElementById("jade-v145-user-name");
+    var rlEl = document.getElementById("jade-v145-role-pill");
+    var avImg = document.getElementById("jade-v145-avatar-img");
+    var avFb = document.getElementById("jade-v145-avatar-fallback");
+    var netEl = document.getElementById("jade-v145-net-dot");
+
+    var dispName = (me && (me.full_name || me.display_name || me.username)) || "";
+    if (nmEl && dispName && nmEl.textContent !== dispName) {
+      nmEl.textContent = dispName;
+    }
+    var rLbl = roleLabel(me);
+    if (rlEl) {
+      if (rLbl) {
+        if (rlEl.textContent !== rLbl) rlEl.textContent = rLbl;
+        rlEl.style.display = "inline-block";
+      } else {
+        rlEl.style.display = "none";
+      }
+    }
+
+    var pic = (me && (me.avatar_url || me.photo_url || me.picture)) || "";
+    if (!pic && me && me.id) {
+      var existingProf = document.querySelector("img[src*='/api/auth/avatar/']");
+      if (existingProf && existingProf.src) pic = existingProf.src;
+    }
+    if (avImg && avFb) {
+      if (pic) {
+        if (avImg.getAttribute("data-src-v145") !== pic) {
+          avImg.setAttribute("data-src-v145", pic);
+          avImg.onload = function () {
+            avImg.style.display = "block";
+            avFb.style.display = "none";
+          };
+          avImg.onerror = function () {
+            avImg.style.display = "none";
+            avFb.style.display = "block";
+          };
+          avImg.src = pic;
+        }
+      } else {
+        avImg.style.display = "none";
+        avFb.style.display = "block";
+      }
+      var initTxt = initialsFromName(dispName || "JD");
+      if (avFb.textContent !== initTxt) avFb.textContent = initTxt;
+    }
+
+    if (netEl) {
+      var deadTunnel = !window.__JADE_REPLICA_SYNC_BUSY__ && window.__JADE_TURBO_STATE_V142__ && Date.now() < window.__JADE_TURBO_STATE_V142__.tunnelDeadUntil;
+      var offline = navigator.onLine === false || deadTunnel;
+      var targetNet = offline ? "● أوفلاين مستمر" : "● متصل";
+      if (netEl.textContent !== targetNet) netEl.textContent = targetNet;
+      netEl.classList.toggle("is-offline", Boolean(offline));
+    }
+
+    if (!admin) {
+      document.querySelectorAll("div,p,section,li").forEach(function (el) {
+        if (el.closest("header,.top-bar,#admin-workspace")) return;
+        var txt = (el.textContent || "").trim();
+        if (!txt || txt.length > 260) return;
+        if (/نطاق\s*الوصول|الصلاحيات\s*المفع[ّ\u0651]?لة/i.test(txt) && el.children.length <= 3) {
+          el.style.setProperty("display", "none", "important");
+        }
+      });
+    }
+
+    var sbar = document.getElementById("jade-smart-sync-bar-v142");
+    if (sbar) sbar.style.setProperty("display", "none", "important");
+    if (window.__JADE_REPLICA_SYNC_BUSY__ || (navigator.onLine !== false && (!window.__JADE_TURBO_STATE_V142__ || Date.now() >= window.__JADE_TURBO_STATE_V142__.tunnelDeadUntil))) {
+      document.querySelectorAll("div,section,aside,p").forEach(function (el) {
+        if (!el || el.children.length > 4) return;
+        var tx = (el.textContent || "").trim();
+        if (tx && tx.length < 180 && /تعذر\s*الوصول\s*للسيرفر/.test(tx)) {
+          el.style.setProperty("display", "none", "important");
+        }
+      });
+    }
+    document.querySelectorAll("div,span").forEach(function (el) {
+      if (el.closest("header,.top-bar")) return;
+      var txt = (el.textContent || "").trim();
+      if (txt && txt.length <= 140 && SYNC_BANNER_RE.test(txt) && !el._jade4sTimer) {
+        var st = getComputedStyle(el);
+        if (st.position === "fixed" || st.position === "sticky") {
+          el._jade4sTimer = setTimeout(function () {
+            el.style.setProperty("display", "none", "important");
+          }, 4000);
+        }
+      }
+    });
+  }
+
+  // Hook openPanelDetail & openPanelHubSection so scroll unlocks at 0ms on every view switch
+  function hookNavigationScrollUnlock() {
+    ["openPanelDetail", "openPanelHubSection", "backToPanelHub"].forEach(function (fnName) {
+      var fn = window[fnName];
+      if (typeof fn === "function" && !fn.__jadeScrollUnlockedV146) {
+        var wrapped = function () {
+          unlockPageScrollV146();
+          var r = fn.apply(this, arguments);
+          setTimeout(unlockPageScrollV146, 50);
+          return r;
+        };
+        wrapped.__jadeScrollUnlockedV146 = true;
+        window[fnName] = wrapped;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      updateLockedHeaderState();
+      hookNavigationScrollUnlock();
+      setTimeout(updateLockedHeaderState, 250);
+      setTimeout(function () { updateLockedHeaderState(); hookNavigationScrollUnlock(); }, 950);
+    });
+  } else {
+    updateLockedHeaderState();
+    hookNavigationScrollUnlock();
+  }
+
+  window.addEventListener("load", function () {
+    updateLockedHeaderState();
+    hookNavigationScrollUnlock();
+  });
+
+  function installAuthGateObserverV153() {
+    syncAuthShellGateV153();
+    try {
+      var targets = [];
+      var sh = document.getElementById("app-shell");
+      var lg = findLoginScreenElV153();
+      if (sh) targets.push(sh);
+      if (lg) targets.push(lg);
+      if (targets.length && window.MutationObserver) {
+        var mo = new MutationObserver(function () {
+          syncAuthShellGateV153();
+        });
+        targets.forEach(function (t) {
+          mo.observe(t, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+        });
+      }
+    } catch (_) {}
+    document.addEventListener("click", function (ev) {
+      var btn = ev && ev.target && ev.target.closest ? ev.target.closest("#btn-logout, [data-action='logout'], button") : null;
+      if (!btn) return;
+      var txt = (btn.textContent || "").trim();
+      if (btn.id === "btn-logout" || /تسجيل\s*الخروج|خروج\s*من\s*الحساب/i.test(txt)) {
+        setTimeout(syncAuthShellGateV153, 20);
+        setTimeout(syncAuthShellGateV153, 200);
+      }
+    }, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAuthGateObserverV153);
+  } else {
+    installAuthGateObserverV153();
+  }
+
+  setInterval(updateLockedHeaderState, 1800);
+  window.addEventListener("online", updateLockedHeaderState);
+  window.addEventListener("offline", updateLockedHeaderState);
+})();
+</script>
+</body>
+</html>
+
